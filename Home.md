@@ -11,6 +11,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Invoke-ReconAsOutsider** --domain \<domain.com\>              | Perform outsider recon of the target domain |
 | **Invoke-UserEnumerationAsOutsider** --username \<email/emails.txt\>      | Checks whether the uer exists within Azure AD |
 
+<br>
+
 ### Authentication
 
 | Command                                  | Description                                    |
@@ -34,6 +36,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Invoke-CertToAccessToken** --cert \<path to pfx\> --id \<app id\> --tenant \<id\> | Convert Azure Application certificate to JWT access token (saved to _cert_tokens.txt_) |
 | **Invoke-ESTSCookieToAccessToken** --estsauthcookie \<cookievalue\> --tenant \<id\> [PROMPTS FOR INPUT] | Convert ESTS cookie (ESTSAuthPersistent) to MS Graph access token (saved to _estscookie_tokens.txt_)|
 | **Invoke-AppSecretToAccessToken** --tenant \<id\> --id \<appid\> --secret \<secretText\>| Convert Azure Application secretText credentials to access token (saved to appsecret_tokens.txt)  |
+
+<br>
 
 ### Post-Auth Enumeration
 
@@ -84,6 +88,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **List-SharedOneDriveFiles**                 | List OneDrive files shared with the current user                                               |
 | **List-OneDriveURLs**| List OneDrive web URLs visible to current user |
 
+<br>
+
 ### Post-Auth Exploitation
 
 | Command                                  | Description                                    |
@@ -107,6 +113,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Dump-OWAMailbox** --mail-folder \<allitems/inbox/archive/drafts/sentitems/deleteditems/recoverableitemsdeletions\> _[--id \<userid\>]_     | Dump OWA Office 365 mailbox (default: current suer)                   |
 | **Spoof-OWAEmailMessage** _[--id \<useridtospoof\>]_ | Send email from current user's Outlook mailbox or spoof another user (--id) |
 
+<br>
 
 ### Post-Auth Intune Enumeration
 
@@ -125,6 +132,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-DeviceGroupPolicyDefinition** --id \<grouppolicyid\>      | Get device group policy definition             |
 | **Get-RoleDefinitions**                  | Get role definitions                           |
 | **Get-RoleAssignments**                  | Get role assignments                           |
+
+<br>
 
 ### Post-Auth Intune Exploitation
 
@@ -148,6 +157,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Retire-Device** --id \<deviceid\>                                | Retire managed device                          |
 | **Lock-Device** --id \<deviceid\>                                  | Lock managed device                            |
 | **Shutdown-Device** --id \<deviceid\>                              | Shutdown managed device                        |
+
+<br>
 
 ### Cleanup
 
