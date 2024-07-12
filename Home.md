@@ -11,6 +11,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 - Flags in square brackets/italics below are OPTIONAL
 - Flags wihthout square brackets/italics are REQUIRED
 
+<br>
+
 ### Outsider
 
 | Command                                  | Description                                    |
