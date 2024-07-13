@@ -6,10 +6,10 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 - All commands are case-insensitive
 - All flags and switches are position-independent
-    - Some commands will prompt the user for raw input
+    - some commands will prompt the user for raw input
 - `--token` is REQUIRED for all 'post-auth' and 'cleanup' commands
 - Flags in square brackets/italics below are OPTIONAL
-- Flags wihthout square brackets/italics are REQUIRED
+- Flags without square brackets/italics are REQUIRED
 
 <br>
 
