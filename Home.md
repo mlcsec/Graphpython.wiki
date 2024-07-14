@@ -120,7 +120,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Assign-PrivilegedRole** [PROMPTS FOR INPUT] | Assign chosen privileged role to user/group/object |
 | **Open-OWAMailboxInBrowser** --token \<substrate/outlooktoken\>             | Open an OWA Office 365 mailbox in BurpSuite's embedded Chromium browser using either a Substrate.Office.com or Outlook.Office.com access token |
 | **Dump-OWAMailbox** --mail-folder \<allitems/inbox/archive/drafts/sentitems/deleteditems/recoverableitemsdeletions\> _[--id \<userid\>]_     | Dump OWA Office 365 mailbox (default: current suer)                   |
-| **Spoof-OWAEmailMessage** _[--id \<useridtospoof\>]_ | Send email from current user's Outlook mailbox or spoof another user (--id) |
+| **Spoof-OWAEmailMessage** --email \<emailbodyfile\> _[--id \<useridtospoof\>]_ | Send email from current user's Outlook mailbox or spoof another user (--id) |
 
 <br>
 
