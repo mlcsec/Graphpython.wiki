@@ -45,6 +45,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Invoke-CertToAccessToken** --cert \<path to pfx\> --id \<app id\> --tenant \<id\> | Convert Azure Application certificate to JWT access token (saved to _cert_tokens.txt_) |
 | **Invoke-ESTSCookieToAccessToken** --estsauthcookie \<cookievalue\> --tenant \<id\> [PROMPTS FOR INPUT] | Convert ESTS cookie (ESTSAuthPersistent) to MS Graph access token (saved to _estscookie_tokens.txt_)|
 | **Invoke-AppSecretToAccessToken** --tenant \<id\> --id \<appid\> --secret \<secretText\>| Convert Azure Application secretText credentials to access token (saved to appsecret_tokens.txt)  |
+| **New-SignedJWT** --token <\vault token\> --tenant \<id\> [PROMPTS FOR INPUT] | Construct JWT and sign using Key Vault PEM certificate (Azure Key Vault access token required) then generate Azure Management token |
 
 <br>
 
@@ -64,6 +65,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-GroupMember** --id \<groupid\>                         | Get all members of target group                              |
 | **Get-AppRoleAssignments** _[--id <userid/upn>]_                   | Get application role assignments for current user (default) or target user (--id)                                           |
 | **Get-ConditionalAccessPolicy** --id \<cap id\>             | Get conditional access policy properties                            |
+| **Get-Application** --id \<appid\> |Get Enterprise Application details for app (NOT object) ID (--id)|
 | **Get-PersonalContacts**                     | Get contacts of the current user                                               |
 | **Get-CrossTenantAccessPolicy**              | Get cross tenant access policy properties                                               |
 | **Get-PartnerCrossTenantAccessPolicy**       | Get partner cross tenant access policy                                              |
@@ -111,7 +113,9 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Find-SecurityGroups**                  | Find security groups and group members        |
 | **Find-Object** --id \<object id\>        | Find object via ID and display object properties |
 | **Update-UserPassword** --id \<userid/upn\> | Update the passwordProfile of the target user (NewUserS3cret@Pass!) |
-| **Add-ApplicationPassword** --id \<appid\> | Add client secret to target application       |
+| **Add-ApplicationPassword** --id \<app object id\> | Add client secret to target application       |
+| **Add-ApplicationCertificate** --id \<app object id\> | Add client certificate to target application|
+| **Add-ApplicationPermission** --id \<app object id\> [PROMPTS FOR INPUT]| Add permission to target application (application/delegated)|
 | **Add-UserTAP** --id \<userid/upn\>        | Add new Temporary Access Password (TAP) to target user |
 | **Add-GroupMember** --id \<groupid,objectidtoadd\> | Add member to target group                    |
 | **Create-Application** [PROMPTS FOR INPUT]                  | Create new enterprise application with default settings |
