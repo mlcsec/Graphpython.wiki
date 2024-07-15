@@ -1,7 +1,5 @@
 GraphPython covers external reconnaissance, authentication/token manipulation, enumeration, and post-exploitation of various Microsoft services, including Entra ID (Azure AD), Office 365 (Outlook, SharePoint, OneDrive, Teams), and Intune (Endpoint Management).
 
-## Graphpython Commands
-
 - All commands are case-insensitive
 - All flags and switches are position-independent
     - some commands will prompt the user for raw input
