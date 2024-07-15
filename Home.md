@@ -41,11 +41,11 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Invoke-RefreshToYammerToken** --token \<refresh\> --tenant \<id\> | Convert refresh token to Yammer token (saved to _yammer_tokens.txt_) |
 | **Invoke-RefreshToIntuneEnrollmentToken** --token \<refresh\> --tenant \<id\> | Convert refresh token to Intune Enrollment token (saved to _intune_tokens.txt_) |
 | **Invoke-RefreshToOneDriveToken** --token \<refresh\> --tenant \<id\> | Convert refresh token to OneDrive token (saved to _onedrive_tokens.txt_) |
-| **Invoke-RefreshToSharePointToken** --token \<refresh\> --tenant \<id\> [PROMPTS FOR INPUT] | Convert refresh token to SharePoint token (saved to _sharepoint_tokens.txt_) |
+| **Invoke-RefreshToSharePointToken** --token \<refresh\> --tenant \<id\>  | Convert refresh token to SharePoint token (saved to _sharepoint_tokens.txt_) |
 | **Invoke-CertToAccessToken** --cert \<path to pfx\> --id \<app id\> --tenant \<id\> | Convert Azure Application certificate to JWT access token (saved to _cert_tokens.txt_) |
-| **Invoke-ESTSCookieToAccessToken** --estsauthcookie \<cookievalue\> --tenant \<id\> [PROMPTS FOR INPUT] | Convert ESTS cookie (ESTSAuthPersistent) to MS Graph access token (saved to _estscookie_tokens.txt_)|
+| **Invoke-ESTSCookieToAccessToken** --estsauthcookie \<cookievalue\> --tenant \<id\>  | Convert ESTS cookie (ESTSAuthPersistent) to MS Graph access token (saved to _estscookie_tokens.txt_)|
 | **Invoke-AppSecretToAccessToken** --tenant \<id\> --id \<appid\> --secret \<secretText\>| Convert Azure Application secretText credentials to access token (saved to appsecret_tokens.txt)  |
-| **New-SignedJWT** --token <\vault token\> --tenant \<id\> [PROMPTS FOR INPUT] | Construct JWT and sign using Key Vault PEM certificate (Azure Key Vault access token required) then generate Azure Management token |
+| **New-SignedJWT** --token <\vault token\> --tenant \<id\> | Construct JWT and sign using Key Vault PEM certificate (Azure Key Vault access token required) then generate Azure Management token |
 
 <br>
 
@@ -118,10 +118,10 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Add-ApplicationPermission** --id \<app object id\> [PROMPTS FOR INPUT]| Add permission to target application (application/delegated)|
 | **Add-UserTAP** --id \<userid/upn\>        | Add new Temporary Access Password (TAP) to target user |
 | **Add-GroupMember** --id \<groupid,objectidtoadd\> | Add member to target group                    |
-| **Create-Application** [PROMPTS FOR INPUT]                  | Create new enterprise application with default settings |
-| **Create-NewUser** [PROMPTS FOR INPUT]                       | Create new Entra ID user                      |
-| **Invite-GuestUser** --tenant \<tenantid\> [PROMPTS FOR INPUT]                   | Invite guest user to Entra ID                 |
-| **Assign-PrivilegedRole** [PROMPTS FOR INPUT] | Assign chosen privileged role to user/group/object |
+| **Create-Application**                   | Create new enterprise application with default settings |
+| **Create-NewUser**                        | Create new Entra ID user                      |
+| **Invite-GuestUser** --tenant \<tenantid\>                  | Invite guest user to Entra ID                 |
+| **Assign-PrivilegedRole** | Assign chosen privileged role to user/group/object |
 | **Open-OWAMailboxInBrowser** --token \<substrate/outlooktoken\>             | Open an OWA Office 365 mailbox in BurpSuite's embedded Chromium browser using either a Substrate.Office.com or Outlook.Office.com access token |
 | **Dump-OWAMailbox** --mail-folder \<allitems/inbox/archive/drafts/sentitems/deleteditems/recoverableitemsdeletions\> _[--id \<userid\>]_     | Dump OWA Office 365 mailbox (default: current suer)                   |
 | **Spoof-OWAEmailMessage** --email \<emailbodyfile\> _[--id \<useridtospoof\>]_ | Send email from current user's Outlook mailbox or spoof another user (--id) |
@@ -156,7 +156,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 |---------------------------------------------------|------------------------------------------------|
 | **Dump-DeviceManagementScripts**                  | Dump device management PowerShell scripts      |
 | **Get-ScriptContent** --id \<scriptid\>                            | Get device management script content           |
-| **Deploy-MaliciousScript** --script \<script.ps1\> [PROMPTS FOR INPUT]                       | Deploy new malicious device management PowerShell script to all devices |
+| **Deploy-MaliciousScript** --script \<script.ps1\>                       | Deploy new malicious device management PowerShell script to all devices |
 | **Display-AVPolicyRules** --id \<configpolicyid\>                        | Display antivirus policy rules                 |
 | **Display-ASRPolicyRules** --id \<configpolicyid\>                       | Display Attack Surface Reduction (ASR) policy rules |
 | **Display-DiskEncryptionPolicyRules** --id \<configpolicyid\>            | Display disk encryption policy rules        |
@@ -165,7 +165,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Display-LAPSAccountProtectionPolicyRules** --id \<configpolicyid\>      | Display LAPS account protection policy rules    |
 | **Display-UserGroupAccountProtectionPolicyRules** --id \<configpolicyid\> | Display user group account protection policy rules |
 | **Get-DeviceCompliancePolicies**                  | Get device compliance policies             |
-| **Add-ExclusionGroupToPolicy** --id \<configpolicyid\> [PROMPTS FOR INPUT] | Bypass av, asr, etc. rules by adding an exclusion group containing compromised user or device  |
+| **Add-ExclusionGroupToPolicy** --id \<configpolicyid\>  | Bypass av, asr, etc. rules by adding an exclusion group containing compromised user or device |
 | **Reboot-Device** --id \<deviceid\>                                | Reboot managed device                          |
 | **Retire-Device** --id \<deviceid\>                                | Retire managed device                          |
 | **Lock-Device** --id \<deviceid\>                                  | Lock managed device                            |
