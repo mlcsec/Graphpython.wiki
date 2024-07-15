@@ -3,7 +3,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 - All commands are case-insensitive
 - All flags and switches are position-independent
     - some commands will prompt the user for raw input
-- `--token` is REQUIRED for all 'post-auth', 'cleanup', and 'helpers' commands
+- `--token` is REQUIRED for all 'post-auth', 'cleanup', and 'finders' commands
 - Flags in square brackets/italics below are OPTIONAL
 - Flags without square brackets/italics are REQUIRED
 
@@ -183,9 +183,9 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Helpers
+### Resolvers
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
-| **Find-ObjectID** --id \<object id\>        | Find object ID and display object properties |
-| **Find-PermissionID** --id \<graph permission id>           | Find Graph permission ID details (application/delegated, description, admin consent required, ...)|
+| **Resolve-ObjectID** --id \<object id\>        | Resolve object ID and display object properties |
+| **Resolve-PermissionID** --id \<graph permission id>           | Resolve Graph permission ID details (application/delegated, description, admin consent required, ...)|
