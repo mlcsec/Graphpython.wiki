@@ -55,7 +55,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-Domains**                              | Get domain objects                                               |
 | **Get-User** _[--id <userid/upn>]_                 | Get all users (default) or target user (--id)  |
 | **Get-UserProperties** _[--id <userid/upn>]_                       | Get current user properties (default) or target user (--id) !WARNING! loud/slow due to 403 errors when grouping properties        |
-| **Get-UserGroupMembership** _[--id <userid/upn>]_                 | Get group membership and directory roles assgined for current user (default) or target user (--id)  |
+| **Get-UserPrivileges** _[--id <userid/upn>]_                 | Get group/AU memberships and directory roles assgined for current user (default) or target user (--id)  |
 | **Get-UserTransitiveGroupMembership** _[--id <userid/upn>]_       | Get transitive group memberships for current user (default) or target user (--id)                |
 | **Get-Group** _[--id \<groupid\>]_                               | Get all groups (default) or target group (--id)                              |
 | **Get-GroupMember** --id \<groupid\>                         | Get all members of target group                              |
