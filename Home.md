@@ -110,6 +110,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Find-DynamicGroups**                   | Find groups with dynamic membership rules |
 | **Find-SecurityGroups**                  | Find security groups and group members        |
 | **Update-UserPassword** --id \<userid/upn\> | Update the passwordProfile of the target user (NewUserS3cret@Pass!) |
+| **Update-UserProperties** --id \<userid/upn\> | Update the user properties of the target user |
 | **Add-ApplicationPassword** --id \<app object id\> | Add client secret to target application       |
 | **Add-ApplicationCertificate** --id \<app object id\> | Add client certificate to target application|
 | **Add-ApplicationPermission** --id \<app object id\> [PROMPTS FOR INPUT]| Add permission to target application (application/delegated)|
