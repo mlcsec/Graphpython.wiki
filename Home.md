@@ -63,9 +63,11 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-UserTransitiveGroupMembership** _[--id <userid/upn>]_       | Get transitive group memberships for current user (default) or target user (--id)                |
 | **Get-Group** _[--id \<groupid\>]_                               | Get all groups (default) or target group (--id)                              |
 | **Get-GroupMember** --id \<groupid\>                         | Get all members of target group                              |
-| **Get-AppRoleAssignments** _[--id <userid/upn>]_                   | Get application role assignments for current user (default) or target user (--id)                                           |
+| **Get-UserAppRoleAssignments** _[--id <userid/upn>]_                   | Get user app role assignments for current user (default) or target user (--id)                                           |
 | **Get-ConditionalAccessPolicy** --id \<cap id\>             | Get conditional access policy properties                            |
 | **Get-Application** --id \<appid\> |Get Enterprise Application details for app (NOT object) ID (--id)|
+| **Get-ServicePrincipal** --id \<id\> | Get Service Principal details (--id)|
+| **Get-ServicePrincipalAppRoleAssignments** --id \<id\> | Get Service Principal app role assignments (--id)|
 | **Get-PersonalContacts**                     | Get contacts of the current user                                               |
 | **Get-CrossTenantAccessPolicy**              | Get cross tenant access policy properties                                               |
 | **Get-PartnerCrossTenantAccessPolicy**       | Get partner cross tenant access policy                                              |
@@ -111,7 +113,6 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Find-UpdatableGroups**                 | Find groups which can be updated by the current user |
 | **Find-DynamicGroups**                   | Find groups with dynamic membership rules |
 | **Find-SecurityGroups**                  | Find security groups and group members        |
-| **Find-Object** --id \<object id\>        | Find object via ID and display object properties |
 | **Update-UserPassword** --id \<userid/upn\> | Update the passwordProfile of the target user (NewUserS3cret@Pass!) |
 | **Add-ApplicationPassword** --id \<app object id\> | Add client secret to target application       |
 | **Add-ApplicationCertificate** --id \<app object id\> | Add client certificate to target application|
@@ -183,3 +184,12 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Delete-Application** --id \<appid\>                   | Delete an application                          |
 | **Delete-Device** --id \<deviceid\>                       | Delete managed device                          |
 | **Wipe-Device** --id \<deviceid\>                         | Wipe managed device                            |
+
+<br>
+
+### Helpers
+
+| Command                                  | Description                                    |
+|------------------------------------------|------------------------------------------------|
+| **Find-ObjectID** --id \<object id\>        | Find object ID and display object properties |
+| **Find-PermissionID** --id \<graph permission id>           | Find Graph permission ID details (application/delegated, description, admin consent required, ...)|
