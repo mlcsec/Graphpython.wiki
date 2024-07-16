@@ -107,6 +107,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Invoke-CustomQuery** --query \<graph endpoint URL\>                      | Custom GET query to target Graph API endpoint e.g. `https://graph.microsoft.com/v1.0/me`                                           |
 | **Invoke-Search** --search \<string\> --entity \<entity\>                           | Search for string within entity type (driveItem, message, chatMessage, site, event)          |
 | **Find-PrivilegedRoleUsers**             | Find users with privileged roles assigned     |
+| **Find-PrivilegedApplications**| Find privileged apps (via their service principal) with granted admin consent API permissions|
 | **Find-UpdatableGroups**                 | Find groups which can be updated by the current user |
 | **Find-DynamicGroups**                   | Find groups with dynamic membership rules |
 | **Find-SecurityGroups**                  | Find security groups and group members        |
