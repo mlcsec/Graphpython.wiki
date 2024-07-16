@@ -61,7 +61,8 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-GroupMember** --id \<groupid\>                         | Get all members of target group                              |
 | **Get-UserAppRoleAssignments** _[--id <userid/upn>]_                   | Get user app role assignments for current user (default) or target user (--id)                                           |
 | **Get-ConditionalAccessPolicy** --id \<cap id\>             | Get conditional access policy properties                            |
-| **Get-Application** --id \<appid\> |Get Enterprise Application details for app (NOT object) ID (--id)|
+| **Get-Application** --id \<app id\> |Get Enterprise Application details for app (NOT object) ID (--id)|
+| **Get-AppServicePrincipal** --id \<app id\>| Get details of the application's service principal from the app ID (--id)|
 | **Get-ServicePrincipal** --id \<id\> | Get Service Principal details (--id)|
 | **Get-ServicePrincipalAppRoleAssignments** --id \<id\> | Get Service Principal app role assignments (--id)|
 | **Get-PersonalContacts**                     | Get contacts of the current user                                               |
@@ -111,11 +112,12 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Find-SecurityGroups**                  | Find security groups and group members        |
 | **Update-UserPassword** --id \<userid/upn\> | Update the passwordProfile of the target user (NewUserS3cret@Pass!) |
 | **Update-UserProperties** --id \<userid/upn\> | Update the user properties of the target user |
-| **Add-ApplicationPassword** --id \<app object id\> | Add client secret to target application       |
-| **Add-ApplicationCertificate** --id \<app object id\> | Add client certificate to target application|
-| **Add-ApplicationPermission** --id \<app object id\> [PROMPTS FOR INPUT]| Add permission to target application (application/delegated)|
 | **Add-UserTAP** --id \<userid/upn\>        | Add new Temporary Access Password (TAP) to target user |
 | **Add-GroupMember** --id \<groupid,objectidtoadd\> | Add member to target group                    |
+| **Add-ApplicationPassword** --id \<app object id\> | Add client secret to target application       |
+| **Add-ApplicationCertificate** --id \<app object id\> | Add client certificate to target application|
+| **Add-ApplicationPermission** --id \<app id> | Add permission to target application e.g. Mail.Send and attempt to grant admin consent (app ID NOT app object ID for --id)|
+| **Grant-AppAdminConsent** --id \<app id\>| Grant admin consent for Graph API permission already assigned to enterprise application|
 | **Create-Application**                   | Create new enterprise application with default settings |
 | **Create-NewUser**                        | Create new Entra ID user                      |
 | **Invite-GuestUser** --tenant \<tenantid\>                  | Invite guest user to Entra ID                 |
