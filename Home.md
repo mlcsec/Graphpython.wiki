@@ -156,6 +156,10 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | Command                                           | Description                                    |
 |---------------------------------------------------|------------------------------------------------|
 | **Dump-DeviceManagementScripts**                  | Dump device management PowerShell scripts      |
+| **Dump-WindowsApps** | Dump managed Windows OS applications (exe, msi, appx, msix, etc.) |
+| **Dump-iOSApps**     | Dump managed iOS/iPadOS mobile applications                  |
+| **Dump-macOSApps**   | Dump managed macOS applications                              |
+| **Dump-AndroidApps** | Dump managed Android mobile applications                     |
 | **Get-ScriptContent** --id \<scriptid\>                            | Get device management script content           |
 | **Backdoor-Script** --id \<scriptid\> --script \<backdoored.ps1\>  | Add malicious code to pre-existing device management script |
 | **Deploy-MaliciousScript** --script \<script.ps1\>                       | Deploy new malicious device management PowerShell script to all devices |
