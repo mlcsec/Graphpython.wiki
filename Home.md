@@ -162,6 +162,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Dump-AndroidApps** | Dump managed Android mobile applications                     |
 | **Get-ScriptContent** --id \<scriptid\>                            | Get device management script content           |
 | **Backdoor-Script** --id \<scriptid\> --script \<backdoored.ps1\>  | Add malicious code to pre-existing device management script |
+| **Deploy-MaliciousWebLink** | Deploy malicious Windows web link application |
 | **Deploy-MaliciousScript** --script \<script.ps1\>                       | Deploy new malicious device management PowerShell script to all devices |
 | **Display-AVPolicyRules** --id \<configpolicyid\>                        | Display antivirus policy rules                 |
 | **Display-ASRPolicyRules** --id \<configpolicyid\>                       | Display Attack Surface Reduction (ASR) policy rules |
