@@ -166,6 +166,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Display-AVPolicyRules** --id \<configpolicyid\>                        | Display antivirus policy rules                 |
 | **Display-ASRPolicyRules** --id \<configpolicyid\>                       | Display Attack Surface Reduction (ASR) policy rules |
 | **Display-DiskEncryptionPolicyRules** --id \<configpolicyid\>            | Display disk encryption policy rules        |
+| **Display-FirewallConfigPolicyRules** --id \<configpoliyid\>             | Display firewall configuration policy rules|
 | **Display-FirewallRulePolicyRules** --id \<configpolicyid\>                  | Display firewall RULE policy rules (not firewall configuration policy)|
 | **Display-EDRPolicyRules** --id \<configpolicyid\>                       | Display EDR policy rules                     |
 | **Display-LAPSAccountProtectionPolicyRules** --id \<configpolicyid\>      | Display LAPS account protection policy rules    |
