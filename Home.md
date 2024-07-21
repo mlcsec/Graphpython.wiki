@@ -146,7 +146,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-DeviceGroupPolicyDefinition** --id \<grouppolicyid\>      | Get device group policy definition             |
 | **Get-RoleDefinitions**                  | Get role definitions                           |
 | **Get-RoleAssignments**                  | Get role assignments                           |
-
+| **Get-DeviceCompliancePolicies**                  | Get all device compliance policies (AV, ASR, Bitlocker, Firewall, EDR, LAPS) and assignments |
 <br>
 
 ### Post-Auth Intune Exploitation
@@ -170,12 +170,12 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Display-EDRPolicyRules** --id \<configpolicyid\>                       | Display EDR policy rules                     |
 | **Display-LAPSAccountProtectionPolicyRules** --id \<configpolicyid\>      | Display LAPS account protection policy rules    |
 | **Display-UserGroupAccountProtectionPolicyRules** --id \<configpolicyid\> | Display user group account protection policy rules |
-| **Get-DeviceCompliancePolicies**                  | Get device compliance policies             |
 | **Add-ExclusionGroupToPolicy** --id \<configpolicyid\>  | Bypass av, asr, etc. rules by adding an exclusion group containing compromised user or device |
 | **Reboot-Device** --id \<deviceid\>                                | Reboot managed device                          |
 | **Retire-Device** --id \<deviceid\>                                | Retire managed device                          |
 | **Lock-Device** --id \<deviceid\>                                  | Lock managed device                            |
 | **Shutdown-Device** --id \<deviceid\>                              | Shutdown managed device                        |
+| **Update-DeviceConfig** --id \<deviceid\>                              | Update properties of the managed device configuration |
 
 <br>
 
