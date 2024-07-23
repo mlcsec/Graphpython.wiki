@@ -240,7 +240,7 @@ Identify all created device configuration policies across the Intune environment
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getdeviceconfigurationpolicies.png)
 
-In the example above you can see an ASR policy in place which is assigned to all users and devices, however members of group ID `46a6...` are excluded. There is a Bitlocker policy but it hasn't been assigned to any devices.
+In the example above you can see an ASR policy in place which is assigned to all users and devices, however members of group ID `bf74...` are excluded. There is a Bitlocker policy but it hasn't been assigned to any devices.
 
 <br>
 
