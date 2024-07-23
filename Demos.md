@@ -254,11 +254,11 @@ Display the rules for a Microsoft Defender Antivirus policy deployed via Intune:
 
 ### Get-ScriptContent
 
-Get all device management PowerShell script details by first dumping available device management scripts:
+First dump any available device management scripts:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/dump-devicemanabenentscritps.png)
 
-Then use `Get-ScriptContent` to fetch PowerShell script content:
+Then use `Get-ScriptContent` to fetch the PowerShell script content:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getscriptcontent.png)
 
