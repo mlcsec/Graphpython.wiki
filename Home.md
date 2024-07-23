@@ -144,7 +144,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-RoleDefinitions**                  | Get role definitions                           |
 | **Get-RoleAssignments**                  | Get role assignments                           |
 | **Get-DeviceCompliancePolicies**                  | Get all device compliance policies (Android, iOS, macOS, Windows, Linux, etc.) |
-| **Get-DeviceConfigurationPolicies**      | Get device configuration policies and assignment details (av, asr, diskenc, etc.) |
+| **Get-DeviceConfigurationPolicies**      | Get device configuration policies and assignment details (AV, ASR, DiskEnc, etc.) |
 <br>
 
 ## Post-Auth Intune Exploitation
