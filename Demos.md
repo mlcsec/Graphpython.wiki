@@ -1,6 +1,4 @@
-Explore demonstrations of Graphpython's wide range of functionalities below.
-
-For detailed information and additional commands, visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
+Explore demonstrations of Graphpython's wide range of functionalities below. For further information please visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
 
 ## Outsider
 
