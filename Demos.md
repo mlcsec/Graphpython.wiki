@@ -99,7 +99,7 @@ Identifies assigned directory roles, Administrative Units, and Group membership 
 
 Get details relating to the target application and now dynamically resolves the `requiredResourceAccess` attribute which contains Graph API role IDs assigned to the application:
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication-updated.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication.png)
 
 ### List-RecentOneDriveFiles
 
@@ -167,17 +167,8 @@ Verified in the Azure portal:
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/azureperms2.png)
 
 Or you can use the `Get-Application` command:
-```
-# graphpython.py --command get-application --id 3d84ebcc-0eef-4f59-ae2a-3fe0e1eb7f51 --token .\token --select requiredResourceAccess
 
-[*] Get-Application
-================================================================================
-requiredResourceAccess: [{'resourceAppId': '00000003-0000-0000-c000-000000000000', 'resourceAccess': [{'id': 'd07a8cc0-3d51-4b77-b3b0-32704d1f69fa', 'type': 'Role'}]}]
-================================================================================
-```
-The ID within `resourceAccess` corresponds to `AccessReview.Read.All` that was assigned as confirmed with [Locate-PermissionID](https://github.com/mlcsec/Graphpython/blob/main/tree/main?tab=readme-ov-file#locate-permissionid):
-
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatepermissionid.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getappliation-verified.png)
 
 
 ### Spoof-OWAEmailMessage
@@ -263,7 +254,11 @@ Display the rules for a Microsoft Defender Antivirus policy deployed via Intune:
 
 ### Get-ScriptContent
 
-Get all device management PowerShell script details and content:
+Get all device management PowerShell script details by first dumping available device management scripts:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/dump-devicemanabenentscritps.png)
+
+Then use `Get-ScriptContent` to fetch PowerShell script content:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getscriptcontent.png)
 
@@ -346,4 +341,4 @@ Any unknown object IDs can be easily located:
 
 Graph permission IDs applied to objects can be easily located with detailed explaination of the assigned permissions:
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/getpermissionid.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatepermissionid.png)
