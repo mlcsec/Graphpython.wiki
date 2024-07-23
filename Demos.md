@@ -1,4 +1,6 @@
-Explore demonstrations of Graphpython's wide range of functionalities below, including external reconnaissance, token manipulation, Entra, o365, and Intune post-exploitation. For detailed information and additional commands, visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
+Explore demonstrations of Graphpython's wide range of functionalities below, including external reconnaissance, token manipulation, Entra, o365, and Intune post-exploitation. 
+
+For detailed information and additional commands, visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
 
 ## Outsider
 
