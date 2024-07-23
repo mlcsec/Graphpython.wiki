@@ -7,9 +7,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 - Flags in square brackets/italics below are OPTIONAL
 - Flags without square brackets/italics are REQUIRED
 
-<br>
-
-### Outsider
+## Outsider
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -18,7 +16,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Authentication
+## Authentication
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -45,7 +43,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Post-Auth Enumeration
+## Post-Auth Enumeration
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -100,7 +98,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Post-Auth Exploitation
+## Post-Auth Exploitation
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -129,7 +127,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Post-Auth Intune Enumeration
+## Post-Auth Intune Enumeration
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -149,7 +147,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 | **Get-DeviceConfigurationPolicies**      | Get device configuration policies and assignment details (av, asr, diskenc, etc.) |
 <br>
 
-### Post-Auth Intune Exploitation
+## Post-Auth Intune Exploitation
 
 > Use Get-DeviceConfigurationPolicies to identify the policyids with active assignments for the Display-* commands below
 
@@ -181,7 +179,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Cleanup
+## Cleanup
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
@@ -194,7 +192,7 @@ GraphPython covers external reconnaissance, authentication/token manipulation, e
 
 <br>
 
-### Locators
+## Locators
 
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
