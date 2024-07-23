@@ -60,7 +60,13 @@ Subscription name    Tenant
 Azure subscription   42838115-fbda-497e-b273-30944ff2786e
 ```
 
-### Invoke-CertToAccesstoken
+### Invoke-RefreshToMSGraphToken
+
+Obtaining a new MS Graph token using the refresh token previously captured:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/refreshtomsgraph.png)
+
+### Invoke-CertToAccessToken
 
 If you stumble across an enterprise application certificate (.pfx) you can use it to request a valid MS Graph access token. 
 
