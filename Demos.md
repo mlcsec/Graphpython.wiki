@@ -1,0 +1,350 @@
+Explore demonstrations of Graphpython's wide range of functionalities below, including external reconnaissance, token manipulation, Entra, o365, and Intune post-exploitation. For detailed information and additional commands, visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
+
+## Outsider
+
+### Invoke-ReconAsOutsider
+
+Perform unauthenticated external recon of the target domain like AADInternal's [Invoke-ReconAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L8)
+
+#### Example:
+```
+# graphpython.py --command invoke-reconasoutsider --domain company.com
+```
+#### Output:
+```
+[*] Invoke-ReconAsOutsider
+================================================================================
+Domains: 2
+Tenant brand:       Company Ltd
+Tenant name:        company
+Tenant id:          05aea22e-32f3-4c35-831b-52735704feb3
+Tenant region:      EU
+DesktopSSO enabled: False
+MDI instance:       Not found
+Uses cloud sync:    False
+
+Name                                       DNS   MX    SPF    DMARC   DKIM   MTA-STS  Type        STS
+----                                       ---   ---   ----   -----   ----   -------  ----        ---
+company.com                                False False False  False   False  False    Federated   sts.company.com
+company.onmicrosoft.com                    True  True  True   False   True   False    Managed
+================================================================================
+```
+
+### Invoke-UserEnumerationAsOutsider
+
+Perform username enumeration for the target domain like AADInternal's [Invoke-UserEnumerationAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L283):
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/invokeuserenum.png)
+
+<br>
+
+## Authentication
+
+### Get-GraphTokens
+
+Obtain MS Graph tokens via device code authentication (can also be used for device code phishing):
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgraphtokens.png)
+
+### Invoke-RefreshToAzureManagementToken
+
+A valid refresh token can be used to generate access tokens for a [variety of services](https://github.com/mlcsec/Graphpython/blob/main/wiki#authentication), Azure Management for example shown below. The `--use-cae` switch can be included to use **Continuous Access Evaluation (CAE)** to obtain an access token that's valid for 24 hours:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/refreshtoazuremanagement.png)
+
+The returned access token can then be used to authenticate to Azure via the Az PowerShell module:
+```
+PS > Connect-AzAccount -AccessToken eyJ0eXAi... -AccountId user@domain.onmicrosoft.com -Tenant 42838115-fbda-497e-b273-30944ff2786e
+
+Subscription name    Tenant
+-----------------    ------
+Azure subscription   42838115-fbda-497e-b273-30944ff2786e
+```
+
+### Invoke-CertToAccesstoken
+
+If you stumble across an enterprise application certificate (.pfx) you can use it to request a valid MS Graph access token. 
+
+> The enterprise application must have the corresponding .crt, .pem, or .cer in the application's certificates & secrets configuration otherwise you'll receive 401 client errors as the .pfx used to sign the client assertion won't be registered with the application
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/certtoaccesstoken.png)
+
+The [Get-Application](https://github.com/mlcsec/Graphpython?tab=readme-ov-file#get-application) command can be used to identified the Graph permissions assigned to the compromised application.
+
+### Invoke-ESTSCookieToAccessToken
+
+Obtain an MS Graph token for a selected client (MSTeams, MSEdge, AzurePowershell) from a captured ESTSAUTH or ESTSAUTHPERSISTENT cookie:
+
+> ESTSAUTH and ESTSAUTHPERSISTENT cookies are often captured via successful Evilginx phishes
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/estsauthcookie.png)
+
+<br>
+
+## Post-Auth Enumeration
+
+### Get-User
+
+Get all or specific user(s) details. User object can be supplied as user ID or User Principal Name:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuser.png)
+
+### Get-UserPrivileges
+
+Identifies assigned directory roles, Administrative Units, and Group membership information for the current user of target user:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserprivileges.png)
+
+
+### Get-Application
+
+Get details relating to the target application and now dynamically resolves the `requiredResourceAccess` attribute which contains Graph API role IDs assigned to the application:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication-updated.png)
+
+### List-RecentOneDriveFiles
+
+List recent OneDrive files belonging to current user:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/listrecentonedrivefiles.png)
+
+<br>
+
+## Post-Auth Exploitation
+
+### Invite-GuestUser
+
+Invite a malicious guest user to the target environment:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/inviteguestuser.png)
+
+### Find-PrivilegedRoleUsers
+
+Loops through 27 of the most privileged directory roles in Entra and displays any assignments to help identify high-value targets:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/findprivilegedroleusers.png)
+
+### Assign-PrivilegedRole
+
+Assign a privileged role via template ID to a user or group and define permission scope:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/assignprivilegedrole.png)
+
+
+### Find-PrivilegedApplications
+
+Applications can be granted privileged Graph API permissions via 'Grant admin consent...' option for permissions marked 'Admin consent required':
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/apiperms.png)
+
+The `Find-PrivilegedApplications` command helps to identify high-value apps that have already been assigned with privileged permssions:
+
+1. identifies all enterprise/registered applications within Entra (no default Microsoft ones included)
+2. finds the service principal ID for each application
+3. enumerates app role assignments for each application service principal
+4. cross-references assigned app role IDs and data against .github/graphpermissions.txt
+5. displays assigned role name and description
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/findprivilegedapps.png)
+
+### Add-ApplicationPermission
+
+Adds desired Graph API permission to target application ID. If the role is privileged it will prompt the user to confirm whether to attempt to grant admin consent (via the `beta/directory/consentToApp` endpoint) using the current privileges:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationpermission.png)
+
+> NOTE: if the admin consent grant attempt fails with 400 error the token likely doesn't have the necessary scope/permissions assigned
+
+The permission update succeeded in this instance and the application API permission is assigned however the admin consent grant obviously failed:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/azureperms1.png)
+
+Once you obtain the necessary permissions or compromise a privileged token then the `Grant-AppAdminConsent` command can be used to grant admin consent to the role that was added for the target app ID:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/grantappadminconsent.png)
+
+Verified in the Azure portal:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/azureperms2.png)
+
+Or you can use the `Get-Application` command:
+```
+# graphpython.py --command get-application --id 3d84ebcc-0eef-4f59-ae2a-3fe0e1eb7f51 --token .\token --select requiredResourceAccess
+
+[*] Get-Application
+================================================================================
+requiredResourceAccess: [{'resourceAppId': '00000003-0000-0000-c000-000000000000', 'resourceAccess': [{'id': 'd07a8cc0-3d51-4b77-b3b0-32704d1f69fa', 'type': 'Role'}]}]
+================================================================================
+```
+The ID within `resourceAccess` corresponds to `AccessReview.Read.All` that was assigned as confirmed with [Locate-PermissionID](https://github.com/mlcsec/Graphpython/blob/main/tree/main?tab=readme-ov-file#locate-permissionid):
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatepermissionid.png)
+
+
+### Spoof-OWAEmailMessage
+
+Send emails using a compromised user's Outlook mail box. The `--id` parameter can be used to send emails as other users within the organistion.
+
+> Mail.Send permission REQUIRED for `--id` spoofing
+
+Options:
+1. Compromise and auth as an application service principal with the `Mail.Send` permission assigned then use `Spoof-OWAEmailMessage`
+2. Obtain Global Admin/Application Admin/Cloud Admin permissions or assign role to an existing owned user with `Assign-PrivilegedRole` -> then add a password/certifcate and `Mail.Send` permission to an enterprise app -> auth as the app service principal and then use `Spoof-OWAEmailMessage`
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/spoofowaemailcommand.png)
+
+The content of `--email email.txt` for reference:
+
+```
+Morning,
+
+Please use following login for the devops portal whilst the main app is down:
+
+https://malicious/login
+
+Regards,
+
+MC 
+```
+> I've not tested any HTML or similar formatted emails but in theory anything that works in Outlook normally should render correctly if supplied via `--email`.
+
+Can see the email in the target users Outlook:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/spoofowaemail.png)
+
+
+### Find-DynamicGroups
+
+Identify groups with dyanmic group membership rules that can be abused:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/finddynamicgroups.png)
+
+In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`.
+
+### Find-UpdatableGroups
+
+Identify groups that can be updated with the current user's permissions:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/findupdatablegroups.png)
+
+
+<br>
+
+## Post-Auth Intune Enumeration
+
+### Get-ManagedDevices
+
+List Intune managed devices then select and display device properties such as name, os version, and username:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getmanageddevices.png)
+
+### Get-UserDevices
+
+Similarly you can identify all Intune managed devices and details belonging to a specific user by supplying their Entra User ID or their User Principal Name using the `--id` flag:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserdevices.png)
+
+### Get-DeviceConfigurationPolicies
+
+Identify all created device configuration policies across the Intune environment with colour highlighting for policies with active/no assignments. This includes Antivirus (Defender), Disk encryption (Bitlocker), Firewall (policies and rules), EDR, and Attack Surface Reduction (ASR):
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getdeviceconfigurationpolicies.png)
+
+In the example above you can see an ASR policy in place which is assigned to all users and devices, however members of group ID `46a6...` are excluded. There is a Bitlocker policy but it hasn't been assigned to any devices.
+
+<br>
+
+## Post-Auth Intune Exploitation
+
+### Display-AVPolicyRules
+
+Display the rules for a Microsoft Defender Antivirus policy deployed via Intune:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/displayavpolicyrules.png)
+
+### Get-ScriptContent
+
+Get all device management PowerShell script details and content:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getscriptcontent.png)
+
+### Backdoor-Script
+
+Identify a pre-existing device management script you want to add malicious code to and get it's content:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getscriptcontent-new.png)
+
+Create a new script locally with the existing content and your malicious code added:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/createdirbackdoored.png)
+
+Supply the backdoored script to the `--script` flag which will then patch the existing script:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/backdoorscript.png)
+
+
+### Deploy-MaliciousScript
+
+Create a new script with desired properties (signature check, run as account, etc.):
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/deploymaliciousscript.png)
+
+Verified creation and assignment options in Microsoft Intune admin center:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/deploymaliciousscript-intuneportal.png)
+
+> NOTE: Deploy-PrinterSettings.ps1 is used for the actual script name instead of whatever is supplied to `--script`. Recommended updating this in graphpython.py to blend in to target env.
+
+### Add-ExclusionGroupToPolicy
+
+Instead of updating or removing an AV, ASR, Bitlocker etc. policy you can simply add an exclusion group which will keep any groups members (users/devices) exempt from the policy rules in place.
+
+Take the following Attack Surface Reduction (ASR) policy:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addexclusiongroup1.png)
+
+Currently assigned to all users and devices:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addexclusiongroup2.png)
+
+Adding an exclusion group to the ASR policy above:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addexclusiongroup3.png)
+
+Verify the changes have been applied and Excluded Group ID has been added to the ASR policy:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addexclusiongroup4.png)
+
+<br>
+
+## Cleanup
+
+### Remove-GroupMember
+
+Check the members of the target group:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroupmember.png)
+
+Remove the group member by first supplying the groupid and object id to the `--id` flag:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/removegroupmember.png)
+
+Confirm that the object has been removed from the group:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroupmemberafter.png)
+
+<br>
+
+## Locators
+
+### Locate-ObjectID
+
+Any unknown object IDs can be easily located:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locateobjectid.png)
+
+### Locate-PermissionID
+
+Graph permission IDs applied to objects can be easily located with detailed explaination of the assigned permissions:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getpermissionid.png)
