@@ -6,11 +6,10 @@ Explore demonstrations of Graphpython's wide range of functionalities below. For
 
 Perform unauthenticated external recon of the target domain like AADInternal's [Invoke-ReconAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L8)
 
-#### Example:
 ```
 # graphpython.py --command invoke-reconasoutsider --domain company.com
 ```
-#### Output:
+
 ```
 [*] Invoke-ReconAsOutsider
 ================================================================================
