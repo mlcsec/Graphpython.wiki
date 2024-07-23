@@ -287,7 +287,7 @@ Verified creation and assignment options in Microsoft Intune admin center:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/deploymaliciousscript-intuneportal.png)
 
-> NOTE: Deploy-PrinterSettings.ps1 is used for the actual script name instead of whatever is supplied to `--script`. Recommended updating this in graphpython.py to blend in to target env.
+> NOTE: Used 'Deploy-PrinterSettings.ps1' as the actual script name instead of supplied value to `--script`. Recommended updating this in code to suit target env.
 
 ### Add-ExclusionGroupToPolicy
 
@@ -317,7 +317,7 @@ Verify the changes have been applied and Excluded Group ID has been added to the
 
 Check the members of the target group:
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroupmember.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroupmember2.png)
 
 Remove the group member by first supplying the groupid and object id to the `--id` flag:
 
