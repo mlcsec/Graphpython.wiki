@@ -168,7 +168,7 @@ Verified in the Azure portal:
 
 Or you can use the `Get-Application` command:
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/getappliation-verified.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication-verified.png)
 
 
 ### Spoof-OWAEmailMessage
@@ -210,6 +210,8 @@ Identify groups with dyanmic group membership rules that can be abused:
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/finddynamicgroups.png)
 
 In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`.
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/findupdatablegroups.png)
 
 ### Find-UpdatableGroups
 
