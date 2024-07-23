@@ -11,13 +11,15 @@ The commands are categorised into the following sections:
 * Cleanup
 * Locators
 
-Please keep the following key points in mind:
+Please keep the following in mind:
 
 * All commands are case-insensitive
 * All flags and switches are position-independent
     - some commands will prompt the user for raw input
 * Flags in square brackets/italics below are **OPTIONAL**
     - flags without square brackets/italics are **REQUIRED**
+
+<br>
 
 ## Outsider
 
