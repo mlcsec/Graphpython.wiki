@@ -7,6 +7,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
                    [--browser {Android,IE,Chrome,Firefox,Edge,Safari}] [--only-return-cookies]
                    [--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}] [--top TOP]
                    [--script SCRIPT] [--email EMAIL]
+```
 
 ## General
 
