@@ -11,7 +11,8 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
 
 ## General
 
-- `-h, --help` - Show the help message and exit
+#### `-h, --help`  
+Show the help message and exit
 
 ```
 Graphpython -h
@@ -19,7 +20,8 @@ Graphpython -h
 
 <br>
 
-- `--command COMMAND` - specify the command to execute  
+#### `--command COMMAND`  
+Specify the command to execute
 
 ```
 Graphpython --command get-currentuser --token <token>
@@ -27,7 +29,8 @@ Graphpython --command get-currentuser --token <token>
 
 <br>
 
-- `--list-commands` - list all available commands  
+#### `--list-commands`  
+List all available commands
 
 ```
 Graphpython --list-commands
@@ -37,7 +40,8 @@ Graphpython --list-commands
 
 ## Authentication
 
-- `--token TOKEN` - provide a Microsoft Graph access token or refresh token for FOCI abuse. Can either supply the token raw or from a file
+#### `--token TOKEN`  
+Provide a Microsoft Graph access token or refresh token for FOCI abuse. Can either supply the token raw or from a file
 
 ```
 Graphpython --command get-user --token eyJ0...
@@ -47,7 +51,8 @@ Graphpython --command invoke-refreshtoazuremanagementtoken --token <refreshtoken
 
 <br>
 
-- `--estsauthcookie ESTSAUTHCOOKIE` - supply 'ESTSAuth' or 'ESTSAuthPersistent' cookie for Invoke-ESTSCookieToAccessToken
+#### `--estsauthcookie ESTSAUTHCOOKIE`  
+Supply 'ESTSAuth' or 'ESTSAuthPersistent' cookie for Invoke-ESTSCookieToAccessToken
 
 ```
 Graphpython --command invoke-estscookietoaccesstoken ---estsauthcookie ESTSAUTHPERSISTENT=... --tenant <tenantid> --use-cae
@@ -56,18 +61,19 @@ Graphpython --command invoke-estscookietoaccesstoken ---estsauthcookie ESTSAUTH=
 
 <br>
 
-- `--use-cae` - flag to use Continuous Access Evaluation (CAE) which adds 'cp1' as a client claim to obtain an access token valid for 24 hours. Can be used with the following authentication commands:
-    - Invoke-RefreshToMSGraphToken
-    - Invoke-RefreshToAzureManagementToken
-    - Invoke-RefreshToMSTeamsToken
-    - Invoke-RefreshToOfficeAppsToken
-    - Invoke-RefreshToOfficeManagementToken
-    - Invoke-RefreshToOutlookToken
-    - Invoke-RefreshToSubstrateToken
-    - Invoke-RefreshToYammerToken
-    - Invoke-RefreshToOneDriveToken
-    - Invoke-RefreshToSharePointToken
-    - Invoke-ESTSCookieToAccessToken
+#### `--use-cae`  
+Flag to use Continuous Access Evaluation (CAE) which adds 'cp1' as a client claim to obtain an access token valid for 24 hours. Can be used with the following authentication commands:
+- Invoke-RefreshToMSGraphToken
+- Invoke-RefreshToAzureManagementToken
+- Invoke-RefreshToMSTeamsToken
+- Invoke-RefreshToOfficeAppsToken
+- Invoke-RefreshToOfficeManagementToken
+- Invoke-RefreshToOutlookToken
+- Invoke-RefreshToSubstrateToken
+- Invoke-RefreshToYammerToken
+- Invoke-RefreshToOneDriveToken
+- Invoke-RefreshToSharePointToken
+- Invoke-ESTSCookieToAccessToken
 
 ```
 Graphpython --command <above> --token <refresh> --tenant <tenantid> --use-cae
@@ -75,7 +81,8 @@ Graphpython --command <above> --token <refresh> --tenant <tenantid> --use-cae
 
 <br>
 
-- `--username USERNAME` - provide an email or a file containing user emails for outsider user enumeration
+#### `--username USERNAME`  
+Provide an email or a file containing user emails for outsider user enumeration
 
 ```
 Graphpython --command invoke-userenumerationasoutsider --username users@company.com/users.txt
@@ -83,9 +90,10 @@ Graphpython --command invoke-userenumerationasoutsider --username users@company.
 
 <br>
 
-- `--cert CERT` - path to an X509Certificate
-    - .pfx for Invoke-CertToAccessToken
-    - .crt, .cer, or .pem for Add-ApplicationCertificate
+#### `--cert CERT`  
+Path to an X509Certificate
+- .pfx for Invoke-CertToAccessToken
+- .crt, .cer, or .pem for Add-ApplicationCertificate
 
 ```
 Graphpython --command invoke-certtoaccesstoken --cert certificate.pfx --id <appid> --tenant <tenantid> 
@@ -94,7 +102,8 @@ Graphpython --command add-applicationcertificate --cert certificate.crt --id <ap
 
 <br>
 
-- `--domain DOMAIN` - specify the target domain
+#### `--domain DOMAIN`  
+Specify the target domain
 
 ```
 Graphpython --command get-tenantid --domain company.com
@@ -103,24 +112,28 @@ Graphpython --command invoke-reconasoutsider --domain company.com
 
 <br>
 
-- `--tenant TENANT` - specify the target tenant ID. Used for more authentication/refresh commands  
+#### `--tenant TENANT`  
+Specify the target tenant ID. Used for more authentication/refresh commands
 
 ```
-Graphpython --commad invoke-refreshtomsgraphtoken --tenant <tenantid> --token <refresh> --use-cae
+Graphpython --command invoke-refreshtomsgraphtoken --tenant <tenantid> --token <refresh> --use-cae
 ```
 
 <br>
 
-- `--secret SECRET` - enterprise application secretText value for generating access token with Invoke-AppSecretToAccessToken. Can also add and then use an application secret returned from App-ApplicationSecret
+#### `--secret SECRET`  
+Enterprise application secretText value for generating access token with Invoke-AppSecretToAccessToken. Can also add and then use an application secret returned from App-ApplicationSecret
+
 ```
-  Graphpython --command invoke-appsecrettoaccesstoken --secret <secretText> --id <appid> --token <token>
+Graphpython --command invoke-appsecrettoaccesstoken --secret <secretText> --id <appid> --token <token>
 ```
 
 <br>
 
 ## Target
 
-- `--id ID` - ID of the target object. Multiple uses and can be object, app, user, group, ... ID. User Principal Name is also supported for user based commands
+#### `--id ID`  
+ID of the target object. Multiple uses and can be object, app, user, group, ... ID. User Principal Name is also supported for user-based commands
 
 ```
 Graphpython --command get-application --id <appid> --token token
@@ -129,7 +142,8 @@ Graphpython --command get-user --id user.name@company.com --token token
 
 <br>
 
-- `--select SELECT` - fields to select and filter from the response for refining heavy output
+#### `--select SELECT`  
+Fields to select and filter from the response for refining heavy output
 
 ```
 Graphpython --command get-user --select id,displayName,userPrincipalName --token <token>
@@ -138,45 +152,52 @@ Graphpython --command list-recentonedrivefiles --select name,webUrl --token <tok
 
 <br>
 
-- `--query QUERY` - raw API query URL (GET only) for use with Invoke-CustomQuery
+#### `--query QUERY`  
+Raw API query URL (GET only) for use with Invoke-CustomQuery
 
 ```
 Graphpython --command invoke-customquery --query https://graph.microsoft.com/v1.0/users --token <token>
 ```
 
+<br>
 
 ## Search
 
 > Only used with `Invoke-Search`
 
-- `--search SEARCH` - search string for querying  
+#### `--search SEARCH`  
+Search string for querying
+
 ```
 Graphpython --command invoke-search --search "password" --entity driveItem --token <token>
 ```
 
 <br>
 
-- `--entity ENTITY` - specify the type of entity to search for:
-  - `driveItem`: OneDrive items
-  - `message`: Mail messages
-  - `chatMessage`: Teams chat messages
-  - `site`: SharePoint sites
-  - `event`: Calendar events  
+#### `--entity ENTITY`  
+Specify the type of entity to search for:
+- `driveItem`: OneDrive items
+- `message`: Mail messages
+- `chatMessage`: Teams chat messages
+- `site`: SharePoint sites
+- `event`: Calendar events
 
 ```
 Graphpython --command invoke-search --search "credentials" --entity message --token <token>
 ```
 
-
 <br>
 
 ## User-Agents
 
-- `--device DEVICE` - specify the device type for User-Agent forging  
-    - Mac
-    - Windows
-    - AndroidMobile
-    - iPhone
+> Can be used for all commands
+
+#### `--device DEVICE`  
+Specify the device type for User-Agent forging
+- Mac
+- Windows
+- AndroidMobile
+- iPhone
 
 ```
 Graphpython --command get-userproperties --device Mac --browser Safari --token <token>
@@ -184,13 +205,14 @@ Graphpython --command get-userproperties --device Mac --browser Safari --token <
 
 <br>
 
-- `--browser BROWSER` - specify the browser type for User-Agent forging  
-    - Android
-    - IE
-    - Chrome
-    - Firefox
-    - Edge
-    - Safari
+#### `--browser BROWSER`  
+Specify the browser type for User-Agent forging
+- Android
+- IE
+- Chrome
+- Firefox
+- Edge
+- Safari
 
 ```
 Graphpython --command get-group --browser Edge --device Windows --token <token>
@@ -202,14 +224,15 @@ Graphpython --command get-group --browser Edge --device Windows --token <token>
 
 > Only used with Dump-OWAMailbox
 
-- `--mail-folder FOLDER` - specify the mail folder to dump using the Dump-OWAMailbox command  
-    - Allitems
-    - inbox
-    - archive
-    - drafts
-    - sentitems
-    - deleteditems
-    - recoverableitemsdeletions
+#### `--mail-folder FOLDER`  
+Specify the mail folder to dump using the Dump-OWAMailbox command
+- Allitems
+- inbox
+- archive
+- drafts
+- sentitems
+- deleteditems
+- recoverableitemsdeletions
 
 ```
 Graphpython --command dump-owamailbox --mail-folder inbox --token <token>
@@ -218,7 +241,8 @@ Graphpython --command dump-owamailbox --mail-folder drafts --id <userid/upn> --t
 
 <br>
 
-- `--top TOP` - number of messages to retrieve (integer) from the mail folder
+#### `--top TOP`  
+Number of messages to retrieve (integer) from the mail folder
 
 ```shell
 Graphpython --command dump-owamailbox --mail-folder inbox --top 10 --token <token>
@@ -229,14 +253,18 @@ Graphpython --command dump-owamailbox --mail-folder drafts --id <userid/upn> --t
 
 ## Payloads
 
-- `--script SCRIPT` - file containing the script content for Deploy-MaliciousScript or Backdoor-Script  
+#### `--script SCRIPT`  
+File containing the script content for Deploy-MaliciousScript or Backdoor-Script
+
 ```shell
 Graphpython --command deploy-maliciousscript --script malicious.ps1 --token <intunetoken>
 ```
 
 <br>
 
-- `--email EMAIL` - file containing OWA email message body content for Spoof-OWAEmailMessage
+#### `--email EMAIL`  
+File containing OWA email message body content for Spoof-OWAEmailMessage
+
 ```shell
-Graphpython --command spoof-owaemailmessage [--id <userid to spoof>] --email email-body.txt --token <token>
+Graphpython --command spoof-owaemailmessage --id <userid to spoof> --email email-body.txt --token <token>
 ```
