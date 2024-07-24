@@ -74,7 +74,7 @@ If you stumble across an enterprise application certificate (.pfx) you can use i
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/certtoaccesstoken.png)
 
-The [Get-Application](https://github.com/mlcsec/Graphpython?tab=readme-ov-file#get-application) command can be used to identified the Graph permissions assigned to the compromised application.
+The [Get-Application](https://github.com/mlcsec/Graphpython/wiki/Demos#get-application) command can be used to identified the Graph permissions assigned to the compromised application.
 
 ### Invoke-ESTSCookieToAccessToken
 
