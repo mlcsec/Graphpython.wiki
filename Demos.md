@@ -223,9 +223,13 @@ Identify groups with dyanmic group membership rules that can be abused:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/finddynamicgroups.png)
 
-In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`
+In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`:
 
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/updateuserproperties.png)
 
+And then use `Get-UserProperties` to to confirm the property has been updated:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserproperties.png)
 
 ## Find-UpdatableGroups
 
