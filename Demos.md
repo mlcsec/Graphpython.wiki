@@ -217,8 +217,6 @@ Identify groups with dyanmic group membership rules that can be abused:
 
 In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`.
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/findupdatablegroups.png)
-
 ### Find-UpdatableGroups
 
 Identify groups that can be updated with the current user's permissions:
