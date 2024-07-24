@@ -186,7 +186,6 @@ Please keep the following in mind:
 | **Display-UserGroupAccountProtectionPolicyRules** --id \<configpolicyid\> | Display user group account protection policy rules |
 | **Add-ExclusionGroupToPolicy** --id \<configpolicyid\>  | Bypass av, asr, etc. rules by adding an exclusion group containing compromised user or device |
 | **Reboot-Device** --id \<deviceid\>                                | Reboot managed device                          |
-| **Retire-Device** --id \<deviceid\>                                | Retire managed device                          |
 | **Lock-Device** --id \<deviceid\>                                  | Lock managed device                            |
 | **Shutdown-Device** --id \<deviceid\>                              | Shutdown managed device                        |
 | **Update-DeviceConfig** --id \<deviceid\>                              | Update properties of the managed device configuration |
@@ -203,6 +202,7 @@ Please keep the following in mind:
 | **Delete-Application** --id \<appid\>                   | Delete an application                          |
 | **Delete-Device** --id \<deviceid\>                       | Delete managed device                          |
 | **Wipe-Device** --id \<deviceid\>                         | Wipe managed device                            |
+| **Retire-Device** --id \<deviceid\>                                | Retire managed device                          |
 
 <br>
 
