@@ -390,7 +390,7 @@ C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sales Portal
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-dir.png)
 
-Which can be seen when searching for the word portal:
+Which can be found when searching for the word portal in the Windows start menu:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-start.png)
 
