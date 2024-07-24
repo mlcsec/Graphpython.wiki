@@ -178,9 +178,20 @@ Graphpython --only-return-cookies
 
 ## Mail
 
-- `--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}` - Specify the mail folder to dump using the `dump-owamailbox` command  
+> Only used with `Dump-OWAMailbox`
+
+- `--mail-folder FOLDER` - pecify the mail folder to dump using the `dump-owamailbox` command  
+    - Allitems
+    - inbox
+    - archive
+    - drafts
+    - sentitems
+    - deleteditems
+    - recoverableitemsdeletions
+
 ```shell
-Graphpython --mail-folder inbox
+Graphpython --command dump-owamailbox --mail-folder inbox --token token --top 10 # displays top 10 emails
+Graphpython --command dump-owamailbox --mail-folder inbox --id <userid/upn> --token token # dump target user mailbox
 ```
 
 <br>
