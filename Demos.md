@@ -24,6 +24,12 @@ Obtain MS Graph tokens via device code authentication (can also be used for devi
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgraphtokens.png)
 
+## Get-TenantID
+
+Identify tenant ID for the target domain:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/gettenantid.png)
+
 ## Invoke-RefreshToAzureManagementToken
 
 A valid refresh token can be used to generate access tokens for a [variety of services](https://github.com/mlcsec/Graphpython/blob/main/wiki#authentication), Azure Management for example shown below. The `--use-cae` switch can be included to use **Continuous Access Evaluation (CAE)** to obtain an access token that's valid for 24 hours:
@@ -94,6 +100,12 @@ Similarly to the above `Get-Group` can be used to dump all groups or select info
 Identifies assigned directory roles, Administrative Units, and Group membership information for the current user of target user:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserprivileges.png)
+
+## Get-Domains
+
+Get the properties and relationships of domain objects:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getdomains.png)
 
 ## Get-Application
 
