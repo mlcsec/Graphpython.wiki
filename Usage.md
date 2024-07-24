@@ -11,60 +11,82 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
 
 ## General
 
-- `-h, --help` - show the help message and exit  
-  ```shell
-  Graphpython -h
-  ```
+- `h, --help` - Show the help message and exit
+
+```
+Graphpython -h
+```
+
+<br>
 
 - `--command COMMAND` - specify the command to execute  
-  ```shell
-  Graphpython --command list-users
-  ```
+```shell
+Graphpython --command get-currentuser --token token
+```
+
+<br>
 
 - `--list-commands` - list all available commands  
-  ```shell
-  Graphpython --list-commands
-  ```
+```shell
+Graphpython --list-commands
+```
 
 <br>
 
 ## Authentication
 
-- `--token TOKEN` - Provide a Microsoft Graph access token or refresh token for FOCI abuse  
-```shell
+- `--token TOKEN` - provide a Microsoft Graph access token or refresh token for FOCI abuse
+    - can either supply the token raw or from a file
 
-  Graphpython --token <eyJ0.../tokenfile> --command get-user
+```shell
+Graphpython --command get-user --token eyJ0...
+Graphpython --command find-privilegedapplications --token token.txt 
+Graphpython --command invoke-refreshtoazuremanagementtoken --token refreshtoken.txt --tenant <tenantid>
 ```
+
+<br>
 
 - `--estsauthcookie ESTSAUTHCOOKIE` - Use 'ESTSAuth' or 'ESTSAuthPersistent' cookie  
 ```shell
-  Graphpython --estsauthcookie YOUR_COOKIE
+Graphpython --estsauthcookie YOUR_COOKIE
 ```
+
+<br>
 
 - `--use-cae` - Enable Continuous Access Evaluation (CAE). This adds 'cp1' as a client claim to obtain an access token valid for 24 hours  
 ```shell
-  Graphpython --use-cae
+Graphpython --use-cae
 ```
+
+<br>
 
 - `--username USERNAME` - Provide a username or a file containing usernames for user enumeration as an outsider  
 ```shell
 Graphpython --command invoke-userenumerationasoutsider --username users@company.com/users.txt
 ```
 
+<br>
+
 - `--cert CERT` - Path to an X509Certificate (.pfx file)  
 ```shell
-  Graphpython --cert /path/to/certificate.pfx
+Graphpython --cert /path/to/certificate.pfx
 ```
+
+<br>
 
 - `--domain DOMAIN` - Specify the target domain  
 ```shell
 Graphpython --command invoke-reconasoutsider --domain company.com
 ```
 
+<br>
+
 - `--tenant TENANT` - Specify the target tenant ID  
 ```shell
   Graphpython --tenant YOUR_TENANT_ID
 ```
+
+<br>
 
 - `--secret SECRET` - Enterprise application secret for accessing tokens (used with `invoke-appsecrettoaccesstoken` command)  
 ```shell
@@ -80,10 +102,14 @@ Graphpython --command invoke-reconasoutsider --domain company.com
   Graphpython --id OBJECT_ID
 ```
 
+<br>
+
 - `--select SELECT` - Specify fields to select from the output  
 ```shell
   Graphpython --select id,displayName
 ```
+
+<br>
 
 - `--query QUERY` - Raw API query URL (GET only)  
 ```shell
@@ -100,12 +126,15 @@ Graphpython --command invoke-reconasoutsider --domain company.com
 Graphpython --command invoke-search --search "password" --entity driveItem --token token
 ```
 
+<br>
+
 - `--entity {driveItem,message,chatMessage,site,event}` - specify the type of entity to search for:
   - `driveItem`: OneDrive items
   - `message`: Mail messages
   - `chatMessage`: Teams chat messages
   - `site`: SharePoint sites
   - `event`: Calendar events  
+
 ```shell
 Graphpython --command invoke-search --search "credentials" --entity driveItem --token token
 ```
@@ -120,10 +149,14 @@ Graphpython --command invoke-search --search "credentials" --entity driveItem --
 Graphpython --device Windows
 ```
 
+<br>
+
 - `--browser {Android,IE,Chrome,Firefox,Edge,Safari}` - Specify the browser type for User-Agent forging  
 ```shell
 Graphpython --browser Chrome
 ```
+
+<br>
 
 - `--only-return-cookies` - Only return cookies from the request (used with `open-owamailboxinbrowser` command)  
 ```shell
@@ -139,6 +172,8 @@ Graphpython --only-return-cookies
   Graphpython --mail-folder inbox
 ```
 
+<br>
+
 - `--top TOP` - Number of messages to retrieve (integer)  
 ```shell
   Graphpython --top 50
@@ -152,6 +187,8 @@ Graphpython --only-return-cookies
 ```shell
 Graphpython --command deploy-maliciousscript --script malicious.ps1 --token intunetoken
 ```
+
+<br>
 
 - `--email EMAIL` - File containing OWA email message body content for `spoof-owaemailmessage`  
 ```shell
