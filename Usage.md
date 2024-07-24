@@ -97,7 +97,7 @@ Path to an X509Certificate
 
 ```
 Graphpython --command invoke-certtoaccesstoken --cert certificate.pfx --id <appid> --tenant <tenantid> 
-Graphpython --command add-applicationcertificate --cert certificate.crt --id <appobjectid> --token token
+Graphpython --command add-applicationcertificate --cert certificate.crt --id <appobjectid> --token <token>
 ```
 
 <br>
