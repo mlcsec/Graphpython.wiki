@@ -8,7 +8,7 @@ Please refer to the relevant sections for a detailed overview of available funct
 
 <br>
 
-## Graphpython v1.0
+## _Graphpython v1.0_
 
 New commands:
 
