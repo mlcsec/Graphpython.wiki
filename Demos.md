@@ -152,6 +152,20 @@ The `Find-PrivilegedApplications` command helps to identify high-value apps that
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/findprivilegedapps.png)
 
+### Add-ApplicationCertificate
+
+Maintain persistence by adding a malicious certificate to the target application:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate.png)
+
+The new certficate as seen in the Azure portal:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate-portal.png)
+
+You can then authenticate as the application service principal using the `.pfx` from when the certificate was created with `Invoke-CertToAccessToken`. Guidance provided in the tool output for creating a new certificate:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate-gen.png)
+
 ### Add-ApplicationPermission
 
 Adds desired Graph API permission to target application ID. If the role is privileged it will prompt the user to confirm whether to attempt to grant admin consent (via the `beta/directory/consentToApp` endpoint) using the current privileges:
