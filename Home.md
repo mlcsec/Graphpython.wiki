@@ -6,7 +6,9 @@ Please refer to the relevant sections for a detailed overview of available funct
 - ### [Demos](https://github.com/mlcsec/Graphpython/wiki/Demos) 
 - ### [Usage](https://github.com/mlcsec/Graphpython/wiki/Usage)
 
-## Update v1.0
+<br>
+
+## Graphpython v1.0
 
 New commands:
 
