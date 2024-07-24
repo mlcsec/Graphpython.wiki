@@ -9,7 +9,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
                    [--script SCRIPT] [--email EMAIL]
 ```
 
-## General Options
+## General
 
 - `-h, --help`
   - Show the help message and exit.
@@ -32,7 +32,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --list-commands
   ```
 
-## Authentication Options
+## Authentication
 
 - `--token TOKEN`
   - Provide a Microsoft Graph access token or refresh token for FOCI abuse.
@@ -90,7 +90,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --secret YOUR_SECRET
   ```
 
-## Target Options
+## Target
 
 - `--id ID`
   - ID of the target object.
@@ -120,7 +120,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --search "John Doe"
   ```
 
-## Entity Options
+## Entities
 
 - `--entity {driveItem,message,chatMessage,site,event}`
   - Specify the type of entity to search for:
@@ -134,7 +134,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --entity message
   ```
 
-## User-Agent Options
+## User-Agents
 
 - `--device {Mac,Windows,AndroidMobile,iPhone}`
   - Specify the device type for User-Agent forging.
@@ -157,7 +157,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --only-return-cookies
   ```
 
-## Mail Options
+## Mail
 
 - `--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}`
   - Specify the mail folder to dump using the `dump-owamailbox` command.
@@ -173,7 +173,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
   Graphpython --top 50
   ```
 
-## Payload Options
+## Payloads
 
 - `--script SCRIPT`
   - File containing the script content for `deploy-maliciousscript` or `backdoor-script`.
