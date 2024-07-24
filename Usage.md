@@ -37,8 +37,7 @@ Graphpython --list-commands
 
 ## Authentication
 
-- `--token TOKEN` - provide a Microsoft Graph access token or refresh token for FOCI abuse
-    - can either supply the token raw or from a file
+- `--token TOKEN` - provide a Microsoft Graph access token or refresh token for FOCI abuse. Can either supply the token raw or from a file
 
 ```
 Graphpython --command get-user --token eyJ0...
