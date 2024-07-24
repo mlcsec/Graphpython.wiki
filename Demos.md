@@ -95,12 +95,6 @@ Identifies assigned directory roles, Administrative Units, and Group membership 
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserprivileges.png)
 
-## Get-UserProperties
-
-Diplay all of the current user's properties (default) or get the properties of target user:
-
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserproperties.png)
-
 ## Get-Application
 
 Get details relating to the target application and now dynamically resolves the `requiredResourceAccess` attribute which contains Graph API role IDs assigned to the application:
@@ -229,7 +223,9 @@ Identify groups with dyanmic group membership rules that can be abused:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/finddynamicgroups.png)
 
-In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`.
+In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`
+
+
 
 ## Find-UpdatableGroups
 
