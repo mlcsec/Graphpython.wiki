@@ -1,4 +1,4 @@
-This page documents the available options for Graphpython.
+This page documents the available arguments and switches for Graphpython.
 
 ```
 usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [--estsauthcookie ESTSAUTHCOOKIE] [--use-cae] [--cert CERT]
