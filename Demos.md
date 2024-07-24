@@ -154,7 +154,7 @@ The `Find-PrivilegedApplications` command helps to identify high-value apps that
 
 ### Add-ApplicationCertificate
 
-Maintain persistence by adding a malicious certificate to the target application:
+Maintain persistence by adding a malicious certificate to an application:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate.png)
 
@@ -162,7 +162,7 @@ The new certficate as seen in the Azure portal:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate-portal.png)
 
-You can then authenticate as the application service principal using the `.pfx` from when the certificate was created with `Invoke-CertToAccessToken`. Guidance provided in the tool output for creating a new certificate:
+You can then authenticate as the application service principal with `Invoke-CertToAccessToken` using the `.pfx` from when the certificate was created. Guidance provided in the tool output for creating a new certificate:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate-gen.png)
 
