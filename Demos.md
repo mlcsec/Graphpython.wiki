@@ -1,8 +1,8 @@
 Explore demonstrations of Graphpython's wide range of functionalities below. For further information please visit the [Commands](https://github.com/mlcsec/Graphpython/wiki/Commands) page.
 
-## Outsider
+# Outsider
 
-### Invoke-ReconAsOutsider
+## Invoke-ReconAsOutsider
 
 Perform unauthenticated external recon of the target domain like AADInternal's [Invoke-ReconAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L8)
 
@@ -29,7 +29,7 @@ company.onmicrosoft.com                    True  True  True   False   True   Fal
 ================================================================================
 ```
 
-### Invoke-UserEnumerationAsOutsider
+## Invoke-UserEnumerationAsOutsider
 
 Perform username enumeration for the target domain like AADInternal's [Invoke-UserEnumerationAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L283):
 
@@ -37,15 +37,15 @@ Perform username enumeration for the target domain like AADInternal's [Invoke-Us
 
 <br>
 
-## Authentication
+# Authentication
 
-### Get-GraphTokens
+## Get-GraphTokens
 
 Obtain MS Graph tokens via device code authentication (can also be used for device code phishing):
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgraphtokens.png)
 
-### Invoke-RefreshToAzureManagementToken
+## Invoke-RefreshToAzureManagementToken
 
 A valid refresh token can be used to generate access tokens for a [variety of services](https://github.com/mlcsec/Graphpython/blob/main/wiki#authentication), Azure Management for example shown below. The `--use-cae` switch can be included to use **Continuous Access Evaluation (CAE)** to obtain an access token that's valid for 24 hours:
 
@@ -60,13 +60,13 @@ Subscription name    Tenant
 Azure subscription   42838115-fbda-497e-b273-30944ff2786e
 ```
 
-### Invoke-RefreshToMSGraphToken
+## Invoke-RefreshToMSGraphToken
 
 Obtaining a new MS Graph token using the refresh token previously captured:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/refreshtomsgraph.png)
 
-### Invoke-CertToAccessToken
+## Invoke-CertToAccessToken
 
 If you stumble across an enterprise application certificate (.pfx) you can use it to request a valid MS Graph access token. 
 
@@ -76,7 +76,7 @@ If you stumble across an enterprise application certificate (.pfx) you can use i
 
 The [Get-Application](https://github.com/mlcsec/Graphpython/wiki/Demos#get-application) command can be used to identified the Graph permissions assigned to the compromised application.
 
-### Invoke-ESTSCookieToAccessToken
+## Invoke-ESTSCookieToAccessToken
 
 Obtain an MS Graph token for a selected client (MSTeams, MSEdge, AzurePowershell) from a captured ESTSAUTH or ESTSAUTHPERSISTENT cookie:
 
@@ -86,9 +86,9 @@ Obtain an MS Graph token for a selected client (MSTeams, MSEdge, AzurePowershell
 
 <br>
 
-## Post-Auth Enumeration
+# Post-Auth Enumeration
 
-### Get-User
+## Get-User
 
 Get all or specific user(s) details. User object can be supplied as user ID or User Principal Name:
 
