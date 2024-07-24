@@ -101,13 +101,13 @@ Identifies assigned directory roles, Administrative Units, and Group membership 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserprivileges.png)
 
 
-### Get-Application
+## Get-Application
 
 Get details relating to the target application and now dynamically resolves the `requiredResourceAccess` attribute which contains Graph API role IDs assigned to the application:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication.png)
 
-### List-RecentOneDriveFiles
+## List-RecentOneDriveFiles
 
 List recent OneDrive files belonging to current user:
 
@@ -115,28 +115,28 @@ List recent OneDrive files belonging to current user:
 
 <br>
 
-## Post-Auth Exploitation
+# Post-Auth Exploitation
 
-### Invite-GuestUser
+## Invite-GuestUser
 
 Invite a malicious guest user to the target environment:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/inviteguestuser.png)
 
-### Find-PrivilegedRoleUsers
+## Find-PrivilegedRoleUsers
 
 Loops through 27 of the most privileged directory roles in Entra and displays any assignments to help identify high-value targets:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/findprivilegedroleusers.png)
 
-### Assign-PrivilegedRole
+## Assign-PrivilegedRole
 
 Assign a privileged role via template ID to a user or group and define permission scope:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/assignprivilegedrole.png)
 
 
-### Find-PrivilegedApplications
+## Find-PrivilegedApplications
 
 Applications can be granted privileged Graph API permissions via 'Grant admin consent...' option for permissions marked 'Admin consent required':
 
@@ -152,7 +152,7 @@ The `Find-PrivilegedApplications` command helps to identify high-value apps that
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/findprivilegedapps.png)
 
-### Add-ApplicationCertificate
+## Add-ApplicationCertificate
 
 Maintain persistence by adding a malicious certificate to an application:
 
@@ -166,7 +166,7 @@ You can then authenticate as the application service principal with `Invoke-Cert
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/addapplicationcertificate-gen.png)
 
-### Add-ApplicationPermission
+## Add-ApplicationPermission
 
 Adds desired Graph API permission to target application ID. If the role is privileged it will prompt the user to confirm whether to attempt to grant admin consent (via the `beta/directory/consentToApp` endpoint) using the current privileges:
 
@@ -191,7 +191,7 @@ Or you can use the `Get-Application` command:
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getapplication-verified.png)
 
 
-### Spoof-OWAEmailMessage
+## Spoof-OWAEmailMessage
 
 Send emails using a compromised user's Outlook mail box. The `--id` parameter can be used to send emails as other users within the organistion.
 
@@ -223,7 +223,7 @@ Can see the email in the target users Outlook:
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/spoofowaemail.png)
 
 
-### Find-DynamicGroups
+## Find-DynamicGroups
 
 Identify groups with dyanmic group membership rules that can be abused:
 
@@ -231,13 +231,13 @@ Identify groups with dyanmic group membership rules that can be abused:
 
 In this instance you could create a new user (`Create-NewUser`) with 'admin' in their UPN to be assigned to the Dynamic Admins group. Or you could update the user's Department property via `Update-UserProperties`.
 
-### Find-UpdatableGroups
+## Find-UpdatableGroups
 
 Identify groups that can be updated with the current user's permissions:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/findupdatablegroups.png)
 
-### Invoke-Search
+## Invoke-Search
 
 The `--search` and `--entity` flags can be used to search for sensitive strings across various o365 services such as the user's OneDrive or mailbox:
 
@@ -245,27 +245,27 @@ The `--search` and `--entity` flags can be used to search for sensitive strings 
 
 <br>
 
-## Post-Auth Intune Enumeration
+# Post-Auth Intune Enumeration
 
-### Get-ManagedDevices
+## Get-ManagedDevices
 
 List Intune managed devices then select and display device properties such as name, os version, and username:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getmanageddevices.png)
 
-### Get-UserDevices
+## Get-UserDevices
 
 Similarly you can identify all Intune managed devices and details belonging to a specific user by supplying their Entra User ID or their User Principal Name using the `--id` flag:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserdevices.png)
 
-### Get-DeviceCompliancePolicies
+## Get-DeviceCompliancePolicies
 
 Identify details for assigned device compliance policies:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getdevicecompliancepolicies.png)
 
-### Get-DeviceConfigurationPolicies
+## Get-DeviceConfigurationPolicies
 
 Identify all created device configuration policies across the Intune environment with colour highlighting for policies with active/no assignments. This includes Antivirus (Defender), Disk encryption (Bitlocker), Firewall (policies and rules), EDR, and Attack Surface Reduction (ASR):
 
@@ -275,15 +275,15 @@ In the example above you can see an ASR policy in place which is assigned to all
 
 <br>
 
-## Post-Auth Intune Exploitation
+# Post-Auth Intune Exploitation
 
-### Display-AVPolicyRules
+## Display-AVPolicyRules
 
 Display the rules for a Microsoft Defender Antivirus policy deployed via Intune:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/displayavpolicyrules.png)
 
-### Get-ScriptContent
+## Get-ScriptContent
 
 First dump any available device management scripts:
 
@@ -293,7 +293,7 @@ Then use `Get-ScriptContent` to fetch the PowerShell script content:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getscriptcontent.png)
 
-### Backdoor-Script
+## Backdoor-Script
 
 Identify a pre-existing device management script you want to add malicious code to and get it's content:
 
@@ -308,7 +308,7 @@ Supply the backdoored script to the `--script` flag which will then patch the ex
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/backdoorscript.png)
 
 
-### Deploy-MaliciousScript
+## Deploy-MaliciousScript
 
 Create a new script with desired properties (signature check, run as account, etc.):
 
@@ -320,7 +320,7 @@ Verified creation and assignment options in Microsoft Intune admin center:
 
 > NOTE: Used 'Deploy-PrinterSettings.ps1' as the actual script name instead of supplied value to `--script`. Recommended updating this in code to suit target env.
 
-### Add-ExclusionGroupToPolicy
+## Add-ExclusionGroupToPolicy
 
 Instead of updating or removing an AV, ASR, Bitlocker etc. policy you can simply add an exclusion group which will keep any groups members (users/devices) exempt from the policy rules in place.
 
@@ -342,9 +342,9 @@ Verify the changes have been applied and Excluded Group ID has been added to the
 
 <br>
 
-## Cleanup
+# Cleanup
 
-### Remove-GroupMember
+## Remove-GroupMember
 
 Check the members of the target group:
 
@@ -360,15 +360,15 @@ Confirm that the object has been removed from the group:
 
 <br>
 
-## Locators
+# Locators
 
-### Locate-ObjectID
+## Locate-ObjectID
 
 Any unknown object IDs can be easily located:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/locateobjectid.png)
 
-### Locate-PermissionID
+## Locate-PermissionID
 
 Graph permission IDs applied to objects can be easily located with detailed explaination of the assigned permissions:
 
