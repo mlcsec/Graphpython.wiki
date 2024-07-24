@@ -52,7 +52,7 @@ Graphpython --command invoke-refreshtoazuremanagementtoken --token <refreshtoken
 <br>
 
 #### `--estsauthcookie ESTSAUTHCOOKIE`  
-Supply 'ESTSAuth' or 'ESTSAuthPersistent' cookie for Invoke-ESTSCookieToAccessToken
+Supply 'ESTSAuth' or 'ESTSAuthPersistent' cookie for `Invoke-ESTSCookieToAccessToken`
 
 ```
 Graphpython --command invoke-estscookietoaccesstoken ---estsauthcookie ESTSAUTHPERSISTENT=... --tenant <tenantid> --use-cae
@@ -63,17 +63,17 @@ Graphpython --command invoke-estscookietoaccesstoken ---estsauthcookie ESTSAUTH=
 
 #### `--use-cae`  
 Flag to use Continuous Access Evaluation (CAE) which adds 'cp1' as a client claim to obtain an access token valid for 24 hours. Can be used with the following authentication commands:
-- Invoke-RefreshToMSGraphToken
-- Invoke-RefreshToAzureManagementToken
-- Invoke-RefreshToMSTeamsToken
-- Invoke-RefreshToOfficeAppsToken
-- Invoke-RefreshToOfficeManagementToken
-- Invoke-RefreshToOutlookToken
-- Invoke-RefreshToSubstrateToken
-- Invoke-RefreshToYammerToken
-- Invoke-RefreshToOneDriveToken
-- Invoke-RefreshToSharePointToken
-- Invoke-ESTSCookieToAccessToken
+- `Invoke-RefreshToMSGraphToken`
+- `Invoke-RefreshToAzureManagementToken`
+- `Invoke-RefreshToMSTeamsToken`
+- `Invoke-RefreshToOfficeAppsToken`
+- `Invoke-RefreshToOfficeManagementToken`
+- `Invoke-RefreshToOutlookToken`
+- `Invoke-RefreshToSubstrateToken`
+- `Invoke-RefreshToYammerToken`
+- `Invoke-RefreshToOneDriveToken`
+- `Invoke-RefreshToSharePointToken`
+- `Invoke-ESTSCookieToAccessToken`
 
 ```
 Graphpython --command <above> --token <refresh> --tenant <tenantid> --use-cae
@@ -92,8 +92,8 @@ Graphpython --command invoke-userenumerationasoutsider --username users@company.
 
 #### `--cert CERT`  
 Path to an X509Certificate
-- .pfx for Invoke-CertToAccessToken
-- .crt, .cer, or .pem for Add-ApplicationCertificate
+- .pfx for `Invoke-CertToAccessToken`
+- .crt, .cer, or .pem for `Add-ApplicationCertificate`
 
 ```
 Graphpython --command invoke-certtoaccesstoken --cert certificate.pfx --id <appid> --tenant <tenantid> 
@@ -122,7 +122,7 @@ Graphpython --command invoke-refreshtomsgraphtoken --tenant <tenantid> --token <
 <br>
 
 #### `--secret SECRET`  
-Enterprise application secretText value for generating access token with Invoke-AppSecretToAccessToken. Can also add and then use an application secret returned from App-ApplicationSecret
+Enterprise application secretText value for generating access token with `Invoke-AppSecretToAccessToken`. Can also add and then use an application secret returned from `Add-ApplicationSecret`
 
 ```
 Graphpython --command invoke-appsecrettoaccesstoken --secret <secretText> --id <appid> --token <token>
@@ -153,7 +153,7 @@ Graphpython --command list-recentonedrivefiles --select name,webUrl --token <tok
 <br>
 
 #### `--query QUERY`  
-Raw API query URL (GET only) for use with Invoke-CustomQuery
+Raw API query URL (GET only) for use with `Invoke-CustomQuery`
 
 ```
 Graphpython --command invoke-customquery --query https://graph.microsoft.com/v1.0/users --token <token>
@@ -176,11 +176,11 @@ Graphpython --command invoke-search --search "password" --entity driveItem --tok
 
 #### `--entity ENTITY`  
 Specify the type of entity to search for:
-- `driveItem`: OneDrive items
-- `message`: Mail messages
-- `chatMessage`: Teams chat messages
-- `site`: SharePoint sites
-- `event`: Calendar events
+- driveItem - OneDrive items
+- message - Mail messages
+- chatMessage - Teams chat messages
+- site - SharePoint sites
+- event - Calendar events
 
 ```
 Graphpython --command invoke-search --search "credentials" --entity message --token <token>
@@ -222,10 +222,10 @@ Graphpython --command get-group --browser Edge --device Windows --token <token>
 
 ## Mail
 
-> Only used with Dump-OWAMailbox
+> Only used with `Dump-OWAMailbox`
 
 #### `--mail-folder FOLDER`  
-Specify the mail folder to dump using the Dump-OWAMailbox command
+Specify the mail folder to dump
 - Allitems
 - inbox
 - archive
@@ -244,7 +244,7 @@ Graphpython --command dump-owamailbox --mail-folder drafts --id <userid/upn> --t
 #### `--top TOP`  
 Number of messages to retrieve (integer) from the mail folder
 
-```shell
+```
 Graphpython --command dump-owamailbox --mail-folder inbox --top 10 --token <token>
 Graphpython --command dump-owamailbox --mail-folder drafts --id <userid/upn> --top 20 --token <token>
 ```
@@ -254,17 +254,17 @@ Graphpython --command dump-owamailbox --mail-folder drafts --id <userid/upn> --t
 ## Payloads
 
 #### `--script SCRIPT`  
-File containing the script content for Deploy-MaliciousScript or Backdoor-Script
+File containing the script content for `Deploy-MaliciousScript` or `Backdoor-Script`
 
-```shell
+```
 Graphpython --command deploy-maliciousscript --script malicious.ps1 --token <intunetoken>
 ```
 
 <br>
 
 #### `--email EMAIL`  
-File containing OWA email message body content for Spoof-OWAEmailMessage
+File containing OWA email message body content for `Spoof-OWAEmailMessage`
 
-```shell
+```
 Graphpython --command spoof-owaemailmessage --id <userid to spoof> --email email-body.txt --token <token>
 ```
