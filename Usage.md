@@ -11,17 +11,17 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
 
 ## General
 
-- `-h, --help` - Show the help message and exit  
+- `-h, --help` - show the help message and exit  
   ```shell
   Graphpython -h
   ```
 
-- `--command COMMAND` - Specify the command to execute  
+- `--command COMMAND` - specify the command to execute  
   ```shell
   Graphpython --command list-users
   ```
 
-- `--list-commands` - List all available commands  
+- `--list-commands` - list all available commands  
   ```shell
   Graphpython --list-commands
   ```
