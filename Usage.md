@@ -71,7 +71,7 @@ Graphpython --command invoke-estscookietoaccesstoken ---estsauthcookie ESTSAUTH=
     - Invoke-ESTSCookieToAccessToken
 
 ```shell
-Graphpython --command above> --token <refresh> --tenant <tenantid> --use-cae
+Graphpython --command <above> --token <refresh> --tenant <tenantid> --use-cae
 ```
 
 <br>
@@ -85,8 +85,8 @@ Graphpython --command invoke-userenumerationasoutsider --username users@company.
 <br>
 
 - `--cert CERT` - path to an X509Certificate
-    - `.pfx` for `Invoke-CertToAccessToken`
-    - `.crt`, `.cer`, or `.pem` for `Add-ApplicationCertificate`
+    - .pfx for Invoke-CertToAccessToken
+    - .crt, .cer, or .pem for Add-ApplicationCertificate
 
 ```shell
 Graphpython --command invoke-certtoaccesstoken --cert certificate.pfx --id <appid> --tenant <tenantid> 
@@ -95,32 +95,33 @@ Graphpython --command add-applicationcertificate --cert certificate.crt --id <ap
 
 <br>
 
-- `--domain DOMAIN` - specify the target domain  
+- `--domain DOMAIN` - specify the target domain
 
 ```shell
+Graphpython --command get-tenantid --domain company.com
 Graphpython --command invoke-reconasoutsider --domain company.com
 ```
 
 <br>
 
-- `--tenant TENANT` - specify the target tenant ID  
+- `--tenant TENANT` - specify the target tenant ID. Used for more authentication/refresh commands  
 
 ```shell
-Graphpython --tenant YOUR_TENANT_ID
+Graphpython --commad invoke-refreshtomsgraphtoken --tenant <tenantid> --token <refresh> --use-cae
 ```
 
 <br>
 
-- `--secret SECRET` - enterprise application secret for accessing tokens (used with Invoke-AppSecretToAccessToken` command)  
+- `--secret SECRET` - enterprise application secretText value for generating access token with Invoke-AppSecretToAccessToken. Can also add and then use an application secret returned from App-ApplicationSecret
 ```shell
-  Graphpython --command invoke-appsecrettoaccesstoken --secret YOUR_SECRET --id <appid> --token <token>
+  Graphpython --command invoke-appsecrettoaccesstoken --secret <secretText> --id <appid> --token <token>
 ```
 
 <br>
 
 ## Target
 
-- `--id ID` - ID of the target object  
+- `--id ID` - ID of the target object. Multiple uses and can be object, app, user, group, ... ID. User Principal Name is also supported for user based commands
 
 ```shell
 Graphpython --command get-application --id <appid> --token token
@@ -129,18 +130,19 @@ Graphpython --command get-user --id user.name@company.com --token token
 
 <br>
 
-- `--select SELECT` - specify fields to select from the output  
+- `--select SELECT` - fields to select and filter from the response for refining heavy output
 
 ```shell
+Graphpython --command get-user --select id,displayName,userPrincipalName --token <token>
 Graphpython --command list-recentonedrivefiles --select name,webUrl --token <token>
 ```
 
 <br>
 
-- `--query QUERY` - raw API query URL (GET only)  
+- `--query QUERY` - raw API query URL (GET only) for use with Invoke-CustomQuery
 
 ```shell
-Graphpython --query https://graph.microsoft.com/v1.0/users --token <token>
+Graphpython --command invoke-customquery --query https://graph.microsoft.com/v1.0/users --token <token>
 ```
 
 
