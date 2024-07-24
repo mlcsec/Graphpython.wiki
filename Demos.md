@@ -225,7 +225,7 @@ Identify groups that can be updated with the current user's permissions:
 
 ### Invoke-Search
 
-The `--search` and `--entity` flags can be used to search for strings within different entities such as the user's mailbox in this instance:
+The `--search` and `--entity` flags can be used to search for sensitive strings across various o365 services such as the user's OneDrive or mailbox:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/invokesearch.png)
 
