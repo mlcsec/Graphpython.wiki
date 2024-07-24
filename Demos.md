@@ -376,16 +376,23 @@ Or verified via the Intune portal:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/deploymaliciousweblink2.png)
 
-This will then be deployed to all Intune enrolled users/devices and can be seen in the Company Portal as installed:
+This will then be deployed to all Intune enrolled users/devices and can be seen in Company Portal as installed:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-salesportal.png)
 
-The `.url` file is then added to the user's Start Menu Programs folder: 
+The `.url` file is added to the user's Start Menu Programs folder: 
+
+> NOTE: The `.url` file created on the hosts will be the provided Display Name with `.url` extension.
 
 ```
 C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sales Portal.url
 ```
-Note that the `.url` file created on the hosts will be the provided Display Name with `.url` extension.
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-dir.png)
+
+Which can be seen when searching for the word portal:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-start.png)
 
 > UPDATE: Creating an option to deploy a new powershell script to all devices that will copy the link to the user's desktop as part of the command flow
 
@@ -407,6 +414,9 @@ $destinationFile = [System.IO.Path]::Combine($desktopPath, 'Sales Portal.url')
 # copy shortcut to desktop
 Copy-Item -Path $sourceFile -Destination $destinationFile -Force
 ```
+Once executed the link can be seen on the user's desktop:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-desktop.png)
 
 ## Add-ExclusionGroupToPolicy
 
