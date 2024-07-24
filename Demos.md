@@ -245,6 +245,12 @@ Similarly you can identify all Intune managed devices and details belonging to a
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserdevices.png)
 
+### Get-DeviceCompliancePolicies
+
+Identify details for assigned device compliance policies:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getdevicecompliancepolicies.png)
+
 ### Get-DeviceConfigurationPolicies
 
 Identify all created device configuration policies across the Intune environment with colour highlighting for policies with active/no assignments. This includes Antivirus (Defender), Disk encryption (Bitlocker), Firewall (policies and rules), EDR, and Attack Surface Reduction (ASR):
