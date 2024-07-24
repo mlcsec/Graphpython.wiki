@@ -156,7 +156,7 @@ Graphpython --command invoke-search --search "password" --entity driveItem --tok
 
 <br>
 
-- `--entity {driveItem,message,chatMessage,site,event}` - specify the type of entity to search for:
+- `--entity ENTITY` - specify the type of entity to search for:
   - `driveItem`: OneDrive items
   - `message`: Mail messages
   - `chatMessage`: Teams chat messages
@@ -172,23 +172,28 @@ Graphpython --command invoke-search --search "credentials" --entity message --to
 
 ## User-Agents
 
-- `--device {Mac,Windows,AndroidMobile,iPhone}` - specify the device type for User-Agent forging  
+- `--device DEVICE` - specify the device type for User-Agent forging  
+    - Mac
+    - Windows
+    - AndroidMobile
+    - iPhone
+
 ```
 Graphpython --command get-userproperties --device Mac --browser Safari --token <token>
 ```
 
 <br>
 
-- `--browser {Android,IE,Chrome,Firefox,Edge,Safari}` - specify the browser type for User-Agent forging  
+- `--browser BROWSER` - specify the browser type for User-Agent forging  
+    - Android
+    - IE
+    - Chrome
+    - Firefox
+    - Edge
+    - Safari
+
 ```
 Graphpython --command get-group --browser Edge --device Windows --token <token>
-```
-
-<br>
-
-- `--only-return-cookies` - only return cookies from the request (used with Open-OWAMailboxInBrowser command)  
-```
-Graphpython --only-return-cookies
 ```
 
 <br>
