@@ -383,7 +383,7 @@ This will then be deployed to all Intune enrolled users/devices and can be seen 
 The `.url` file is then added to the user's Start Menu situated at: 
 
 ```
-C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\malicious link.url
+C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sales Portal.url
 ```
 
 > UPDATE: Creating an option to deploy a new powershell script to all devices that will copy the link to the user's desktop as part of the Deploy-MaliciosWebLink command flow
