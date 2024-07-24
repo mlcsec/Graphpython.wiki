@@ -95,6 +95,11 @@ Identifies assigned directory roles, Administrative Units, and Group membership 
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserprivileges.png)
 
+## Get-UserProperties
+
+Diplay all of the current user's properties (default) or get the properties of target user:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserproperties.png)
 
 ## Get-Application
 
