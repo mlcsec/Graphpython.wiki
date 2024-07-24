@@ -136,8 +136,8 @@ Graphpython --command invoke-appsecrettoaccesstoken --secret <secretText> --id <
 ID of the target object. Multiple uses and can be object, app, user, group, ... ID. User Principal Name is also supported for user-based commands
 
 ```
-Graphpython --command get-application --id <appid> --token token
-Graphpython --command get-user --id user.name@company.com --token token
+Graphpython --command get-application --id <appid> --token <token>
+Graphpython --command get-user --id user.name@company.com --token <token>
 ```
 
 <br>
