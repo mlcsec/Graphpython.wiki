@@ -380,13 +380,14 @@ This will then be deployed to all Intune enrolled users/devices and can be seen 
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/webapplink-salesportal.png)
 
-The `.url` file is then added to the user's Start Menu situated at: 
+The `.url` file is then added to the user's Start Menu Programs folder: 
 
 ```
 C:\Users\User\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sales Portal.url
 ```
+Note that the `.url` file created on the hosts will be the provided Display Name with `.url` extension.
 
-> UPDATE: Creating an option to deploy a new powershell script to all devices that will copy the link to the user's desktop as part of the Deploy-MaliciosWebLink command flow
+> UPDATE: Creating an option to deploy a new powershell script to all devices that will copy the link to the user's desktop as part of the command flow
 
 For now the following script can be deployed with `Deploy-MaliciousScript` to achieve this:
 
@@ -395,13 +396,13 @@ For now the following script can be deployed with `Deploy-MaliciousScript` to ac
 $startMenuPath = [System.IO.Path]::Combine($env:APPDATA, 'Microsoft\Windows\Start Menu\Programs')
 
 # grab the .url file that's created
-$sourceFile = [System.IO.Path]::Combine($startMenuPath, 'link.url')
+$sourceFile = [System.IO.Path]::Combine($startMenuPath, 'Sales Portal.url')
 
 # get current user's desktop path
 $desktopPath = [System.Environment]::GetFolderPath('Desktop')
 
 # destination file
-$destinationFile = [System.IO.Path]::Combine($desktopPath, 'link.url')
+$destinationFile = [System.IO.Path]::Combine($desktopPath, 'Sales Portal.url')
 
 # copy shortcut to desktop
 Copy-Item -Path $sourceFile -Destination $destinationFile -Force
