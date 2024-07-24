@@ -48,125 +48,129 @@ examples:
 ## Authentication
 
 - `--token TOKEN` - Provide a Microsoft Graph access token or refresh token for FOCI abuse  
-  ```shell
-  Graphpython --token YOUR_ACCESS_TOKEN
-  ```
+```shell
+
+  Graphpython --token <eyJ0.../tokenfile> --command get-user
+```
 
 - `--estsauthcookie ESTSAUTHCOOKIE` - Use 'ESTSAuth' or 'ESTSAuthPersistent' cookie  
-  ```shell
+```shell
   Graphpython --estsauthcookie YOUR_COOKIE
-  ```
+```
 
 - `--use-cae` - Enable Continuous Access Evaluation (CAE). This adds 'cp1' as a client claim to obtain an access token valid for 24 hours  
-  ```shell
+```shell
   Graphpython --use-cae
-  ```
+```
 
 - `--username USERNAME` - Provide a username or a file containing usernames for user enumeration as an outsider  
-  ```shell
-  Graphpython --username user@example.com
-  ```
+```shell
+Graphpython --command invoke-userenumerationasoutsider --username users@company.com/users.txt
+```
 
 - `--cert CERT` - Path to an X509Certificate (.pfx file)  
-  ```shell
+```shell
   Graphpython --cert /path/to/certificate.pfx
-  ```
+```
 
 - `--domain DOMAIN` - Specify the target domain  
-  ```shell
-  Graphpython --domain example.com
-  ```
+```shell
+Graphpython --command invoke-reconasoutsider --domain company.com
+```
 
 - `--tenant TENANT` - Specify the target tenant ID  
-  ```shell
+```shell
   Graphpython --tenant YOUR_TENANT_ID
-  ```
+```
 
 - `--secret SECRET` - Enterprise application secret for accessing tokens (used with `invoke-appsecrettoaccesstoken` command)  
-  ```shell
+```shell
   Graphpython --secret YOUR_SECRET
-  ```
+```
 
 <br>
 
 ## Target
 
 - `--id ID` - ID of the target object  
-  ```shell
+```shell
   Graphpython --id OBJECT_ID
-  ```
+```
 
 - `--select SELECT` - Specify fields to select from the output  
-  ```shell
+```shell
   Graphpython --select id,displayName
-  ```
+```
 
 - `--query QUERY` - Raw API query URL (GET only)  
-  ```shell
+```shell
   Graphpython --query https://graph.microsoft.com/v1.0/users
-  ```
+```
+
+
+## Search
+
+> Only used with `Invoke-Search`
 
 - `--search SEARCH` - Search string for querying  
-  ```shell
-  Graphpython --search "John Doe"
-  ```
+```shell
+Graphpython --command invoke-search --search "password" --entity driveItem --token token
+```
 
-
-## Entities
-
-- `--entity {driveItem,message,chatMessage,site,event}` - Specify the type of entity to search for:
+- `--entity {driveItem,message,chatMessage,site,event}` - specify the type of entity to search for:
   - `driveItem`: OneDrive items
   - `message`: Mail messages
   - `chatMessage`: Teams chat messages
   - `site`: SharePoint sites
   - `event`: Calendar events  
-  ```shell
-  Graphpython --entity message
-  ```
+```shell
+Graphpython --command invoke-search --search "credentials" --entity driveItem --token token
+```
+
 
 <br>
 
 ## User-Agents
 
 - `--device {Mac,Windows,AndroidMobile,iPhone}` - Specify the device type for User-Agent forging  
-  ```shell
-  Graphpython --device Windows
-  ```
+```shell
+Graphpython --device Windows
+```
 
 - `--browser {Android,IE,Chrome,Firefox,Edge,Safari}` - Specify the browser type for User-Agent forging  
-  ```shell
-  Graphpython --browser Chrome
-  ```
+```shell
+Graphpython --browser Chrome
+```
 
 - `--only-return-cookies` - Only return cookies from the request (used with `open-owamailboxinbrowser` command)  
-  ```shell
-  Graphpython --only-return-cookies
-  ```
+```shell
+Graphpython --only-return-cookies
+```
 
 <br>
 
 ## Mail
 
 - `--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}` - Specify the mail folder to dump using the `dump-owamailbox` command  
-  ```shell
+```shell
   Graphpython --mail-folder inbox
-  ```
+```
 
 - `--top TOP` - Number of messages to retrieve (integer)  
-  ```shell
+```shell
   Graphpython --top 50
-  ```
+```
 
 <br>
 
 ## Payloads
 
 - `--script SCRIPT` - File containing the script content for `deploy-maliciousscript` or `backdoor-script`  
-  ```shell
-  Graphpython --script /path/to/script.ps1
-  ```
+```shell
+Graphpython --command deploy-maliciousscript --script malicious.ps1 --token intunetoken
+```
 
 - `--email EMAIL` - File containing OWA email message body content for `spoof-owaemailmessage`  
-  ```shell
-  Graphpython --email /path/to/email.txt
-  ```
+```shell
+Graphpython --command spoof-owaemailmessage [--id <userid to spoof>] --token token --email email-body.txt
+```
