@@ -1,7 +1,12 @@
 This page documents the available options for Graphpython.
 
 ```
-Graphpython [OPTIONS]
+usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [--estsauthcookie ESTSAUTHCOOKIE] [--use-cae] [--cert CERT]
+                   [--domain DOMAIN] [--tenant TENANT] [--username USERNAME] [--secret SECRET] [--id ID] [--select SELECT] [--query QUERY]
+                   [--search SEARCH] [--entity {driveItem,message,chatMessage,site,event}] [--device {Mac,Windows,AndroidMobile,iPhone}]
+                   [--browser {Android,IE,Chrome,Firefox,Edge,Safari}] [--only-return-cookies]
+                   [--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}] [--top TOP]
+                   [--script SCRIPT] [--email EMAIL]
 ```
 
 ## Options
