@@ -366,7 +366,7 @@ Confirm that the object has been removed from the group:
 
 Any unknown object IDs can be easily located:
 
-![](https://github.com/mlcsec/Graphpython/blob/main/.github/locateobjectid.png)
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locateobjectid2.png)
 
 ## Locate-PermissionID
 
