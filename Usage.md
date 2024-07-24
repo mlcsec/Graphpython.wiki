@@ -8,24 +8,6 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
                    [--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}] [--top TOP]
                    [--script SCRIPT] [--email EMAIL]
 
-examples:
-  Graphpython --command invoke-reconasoutsider --domain company.com
-  Graphpython --command invoke-userenumerationasoutsider --username <email@company.com/emails.txt>
-  Graphpython --command get-graphtokens --use-cae
-  Graphpython --command invoke-refreshtoazuremanagementtoken --tenant <tenant-id> --token refresh-token --use-cae
-  Graphpython --command get-users --token eyJ0... -- select displayname,id [--id <userid>]
-  Graphpython --command list-recentonedrivefiles --token token
-  Graphpython --command invoke-search --search "credentials" --entity driveItem --token token
-  Graphpython --command invoke-customquery --query https://graph.microsoft.com/v1.0/sites/{siteId}/drives --token token
-  Graphpython --command assign-privilegedrole --token token
-  Graphpython --command spoof-owaemailmessage [--id <userid to spoof>] --token token --email email-body.txt
-  Graphpython --command get-manageddevices --token intune-token
-  Graphpython --command deploy-maliciousscript --script malicious.ps1 --token token
-  Graphpython --command backdoor-script --id <scriptid> --script backdoored-script.ps1 --token token
-  Graphpython --command add-exclusiongrouptopolicy --id <policyid> --token token
-  Graphpython --command reboot-device --id <deviceid> --token eyj0...
-```
-
 ## General
 
 - `-h, --help` - Show the help message and exit  
