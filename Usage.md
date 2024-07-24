@@ -11,7 +11,7 @@ usage: Graphpython [-h] [--command COMMAND] [--list-commands] [--token TOKEN] [-
 
 ## General
 
-- `h, --help` - Show the help message and exit
+- `-h, --help` - Show the help message and exit
 
 ```
 Graphpython -h
