@@ -223,6 +223,11 @@ Identify groups that can be updated with the current user's permissions:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/findupdatablegroups.png)
 
+### Invoke-Search
+
+The `--search` and `--entity` flags can be used to search for strings within different entities such as the user's mailbox in this instance:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/invokesearch.png)
 
 <br>
 
