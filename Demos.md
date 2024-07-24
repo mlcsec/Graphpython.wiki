@@ -4,30 +4,9 @@ Explore demonstrations of Graphpython's wide range of functionalities below. For
 
 ## Invoke-ReconAsOutsider
 
-Perform unauthenticated external recon of the target domain like AADInternal's [Invoke-ReconAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L8)
+Perform unauthenticated external recon of the target domain like AADInternal's [Invoke-ReconAsOutsider](https://github.com/Gerenios/AADInternals/blob/master/KillChain.ps1#L8):
 
-```
-# graphpython.py --command invoke-reconasoutsider --domain company.com
-```
-
-```
-[*] Invoke-ReconAsOutsider
-================================================================================
-Domains: 2
-Tenant brand:       Company Ltd
-Tenant name:        company
-Tenant id:          05aea22e-32f3-4c35-831b-52735704feb3
-Tenant region:      EU
-DesktopSSO enabled: False
-MDI instance:       Not found
-Uses cloud sync:    False
-
-Name                                       DNS   MX    SPF    DMARC   DKIM   MTA-STS  Type        STS
-----                                       ---   ---   ----   -----   ----   -------  ----        ---
-company.com                                False False False  False   False  False    Federated   sts.company.com
-company.onmicrosoft.com                    True  True  True   False   True   False    Managed
-================================================================================
-```
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/reconasoutsider.png)
 
 ## Invoke-UserEnumerationAsOutsider
 
@@ -88,13 +67,29 @@ Obtain an MS Graph token for a selected client (MSTeams, MSEdge, AzurePowershell
 
 # Post-Auth Enumeration
 
+## Get-CurrentUser
+
+Display details for the current user token:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getcurrentuser.png)
+
 ## Get-User
 
-Get all or specific user(s) details. User object can be supplied as user ID or User Principal Name:
+Get all users within the organisation and filter output via the `--select` option:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuser-all.png)
+
+User object can be supplied as user ID or User Principal Name to get the details of a specific user:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuser.png)
 
-### Get-UserPrivileges
+## Get-Group
+
+Similarly to the above `Get-Group` can be used to dump all groups or select information regarding a specific group:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroup.png)
+
+## Get-UserPrivileges
 
 Identifies assigned directory roles, Administrative Units, and Group membership information for the current user of target user:
 
