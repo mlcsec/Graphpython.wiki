@@ -26,10 +26,6 @@ examples:
   Graphpython --command reboot-device --id <deviceid> --token eyj0...
 ```
 
-Certainly! Here's the revised version:
-
----
-
 ## General
 
 - `-h, --help` - Show the help message and exit  
@@ -47,6 +43,7 @@ Certainly! Here's the revised version:
   Graphpython --list-commands
   ```
 
+<br>
 
 ## Authentication
 
@@ -90,6 +87,7 @@ Certainly! Here's the revised version:
   Graphpython --secret YOUR_SECRET
   ```
 
+<br>
 
 ## Target
 
@@ -126,6 +124,7 @@ Certainly! Here's the revised version:
   Graphpython --entity message
   ```
 
+<br>
 
 ## User-Agents
 
@@ -144,6 +143,7 @@ Certainly! Here's the revised version:
   Graphpython --only-return-cookies
   ```
 
+<br>
 
 ## Mail
 
@@ -157,6 +157,7 @@ Certainly! Here's the revised version:
   Graphpython --top 50
   ```
 
+<br>
 
 ## Payloads
 
