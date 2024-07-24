@@ -20,6 +20,7 @@ Graphpython -h
 <br>
 
 - `--command COMMAND` - specify the command to execute  
+
 ```shell
 Graphpython --command get-currentuser --token token
 ```
@@ -27,6 +28,7 @@ Graphpython --command get-currentuser --token token
 <br>
 
 - `--list-commands` - list all available commands  
+
 ```shell
 Graphpython --list-commands
 ```
@@ -47,6 +49,7 @@ Graphpython --command invoke-refreshtoazuremanagementtoken --token refreshtoken.
 <br>
 
 - `--estsauthcookie ESTSAUTHCOOKIE` - Use 'ESTSAuth' or 'ESTSAuthPersistent' cookie  
+
 ```shell
 Graphpython --estsauthcookie YOUR_COOKIE
 ```
@@ -54,6 +57,7 @@ Graphpython --estsauthcookie YOUR_COOKIE
 <br>
 
 - `--use-cae` - Enable Continuous Access Evaluation (CAE). This adds 'cp1' as a client claim to obtain an access token valid for 24 hours  
+
 ```shell
 Graphpython --use-cae
 ```
@@ -61,6 +65,7 @@ Graphpython --use-cae
 <br>
 
 - `--username USERNAME` - Provide a username or a file containing usernames for user enumeration as an outsider  
+
 ```shell
 Graphpython --command invoke-userenumerationasoutsider --username users@company.com/users.txt
 ```
@@ -68,6 +73,7 @@ Graphpython --command invoke-userenumerationasoutsider --username users@company.
 <br>
 
 - `--cert CERT` - Path to an X509Certificate (.pfx file)  
+
 ```shell
 Graphpython --cert /path/to/certificate.pfx
 ```
@@ -75,6 +81,7 @@ Graphpython --cert /path/to/certificate.pfx
 <br>
 
 - `--domain DOMAIN` - Specify the target domain  
+
 ```shell
 Graphpython --command invoke-reconasoutsider --domain company.com
 ```
@@ -82,8 +89,9 @@ Graphpython --command invoke-reconasoutsider --domain company.com
 <br>
 
 - `--tenant TENANT` - Specify the target tenant ID  
+
 ```shell
-  Graphpython --tenant YOUR_TENANT_ID
+Graphpython --tenant YOUR_TENANT_ID
 ```
 
 <br>
@@ -98,22 +106,25 @@ Graphpython --command invoke-reconasoutsider --domain company.com
 ## Target
 
 - `--id ID` - ID of the target object  
+
 ```shell
-  Graphpython --id OBJECT_ID
+Graphpython --id OBJECT_ID
 ```
 
 <br>
 
 - `--select SELECT` - Specify fields to select from the output  
+
 ```shell
-  Graphpython --select id,displayName
+Graphpython --select id,displayName
 ```
 
 <br>
 
 - `--query QUERY` - Raw API query URL (GET only)  
+
 ```shell
-  Graphpython --query https://graph.microsoft.com/v1.0/users
+Graphpython --query https://graph.microsoft.com/v1.0/users
 ```
 
 
@@ -169,14 +180,14 @@ Graphpython --only-return-cookies
 
 - `--mail-folder {Allitems,inbox,archive,drafts,sentitems,deleteditems,recoverableitemsdeletions}` - Specify the mail folder to dump using the `dump-owamailbox` command  
 ```shell
-  Graphpython --mail-folder inbox
+Graphpython --mail-folder inbox
 ```
 
 <br>
 
 - `--top TOP` - Number of messages to retrieve (integer)  
 ```shell
-  Graphpython --top 50
+Graphpython --top 50
 ```
 
 <br>
