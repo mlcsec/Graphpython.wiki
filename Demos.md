@@ -243,6 +243,10 @@ And then use `Get-UserProperties` to to confirm the property has been updated:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/getuserproperties.png)
 
+The user is then dynamically added to the IT group:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/getgroupmember-dynamic.png)
+
 ## Find-UpdatableGroups
 
 Identify groups that can be updated with the current user's permissions:
