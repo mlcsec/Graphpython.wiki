@@ -475,3 +475,13 @@ Any unknown object IDs can be easily located:
 Graph permission IDs applied to objects can be easily located with detailed explaination of the assigned permissions:
 
 ![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatepermissionid.png)
+
+I've also added the ability to search via permission name whihc highlights details for Application and Delegated assignments:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatepermissionid2.png)
+
+## Locate-DirectoryRole
+
+Locate Entra directory role information for supplied template ID or role name:
+
+![](https://github.com/mlcsec/Graphpython/blob/main/.github/locatedirectoryrole.png)
