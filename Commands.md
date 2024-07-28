@@ -211,4 +211,5 @@ Please keep the following in mind:
 | Command                                  | Description                                    |
 |------------------------------------------|------------------------------------------------|
 | **Locate-ObjectID** --id \<object id\>        | Locate object ID and display object properties |
-| **Locate-PermissionID** --id \<graph permission id>           | Locate Graph permission ID details (application/delegated, description, admin consent required, ...)|
+| **Locate-PermissionID** --id \<graph permission id/name\>           | Locate Graph permission details (application/delegated, description, admin consent required) for ID or permission name|
+| **Locate-DirectoryRole** --id \<directory role id/name\>           | Locate Entra directory role information for template ID or role name|
